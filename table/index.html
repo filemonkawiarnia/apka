@@ -984,7 +984,7 @@ function receiptRows(title, lines, sum, extra){
   if (sq) rows.push([cols(`Opłata SUP (${sq} szt.)`, zl(supSum(lines)), w)]);
   rows.push(dashes());
   (extra||[]).forEach(([a,b]) => rows.push([cols(a, b, w)]));
-  rows.push([cols('RAZEM', zl(sum), pw(true)),{big:true,bold:true}], ['To nie jest paragon fiskalny',{center:true}]);
+  rows.push([cols('RAZEM', zl(sum), pw(true)),{big:true,bold:true}], ['Rozliczenie płatności',{center:true}]);
   if (o.footer) rows.push([o.footer,{center:true}]);
   return rows;
 }
