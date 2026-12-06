@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2f7fc4">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Filemon Stoliki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;--bg:#e9edf0;--card:#fff;--ink:#1f2a33;--mut:#687783;--line:#dde3e8;--blue:#2f7fc4;--blue-d:#215f96;--yel:#ffe500;--green:#2e9e4f;--red:#c93c37;--orange:#e87a12;--soft:#eef5fb}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,Roboto,sans-serif;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-select:none}
+button:disabled{opacity:.4;cursor:default}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{background:var(--blue);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;min-height:56px;flex:none}
+header h1{font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{min-width:44px;height:44px;border-radius:10px;font-size:22px;font-weight:700;color:#fff;padding:0 10px}
+nav{display:flex;background:#fff;flex:none;border-top:1px solid var(--line)}
+nav button{flex:1;padding:9px 2px 8px;font-size:12px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button i{font-style:normal;font-size:21px;line-height:1}
+nav button.on{color:var(--blue);box-shadow:inset 0 3px var(--blue);background:var(--soft)}
+.bar nav{background:var(--blue-d);border:0;order:0}
+.bar nav button{color:#cfe3f5;flex-direction:row;justify-content:center;gap:8px;font-size:15px;padding:12px 4px}
+.bar nav button.on{background:#fff;color:var(--blue-d);box-shadow:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.scroll{overflow-y:auto;flex:1;min-height:0;padding:12px}
+.banner{background:#fff4c2;color:#6b5300;font-size:13px;text-align:center;padding:4px 8px;flex:none}
+.banner.off{background:var(--red);color:#fff;font-weight:700}
+.card{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 16px;border-radius:11px;font-weight:700;background:#fff;box-shadow:0 1px 4px #0003;text-align:center}
+.btn.blue{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:var(--soft);box-shadow:none;color:var(--blue-d)}
+.btn.big{min-height:62px;font-size:19px}.btn.wide{width:100%}
+.row{display:flex;gap:10px;align-items:center}.row>.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:14px}
+h2{font-size:17px;margin:16px 0 8px}h2:first-child{margin-top:0}
+/* sala */
+.map{position:relative;width:100%;aspect-ratio:1/1;max-width:640px;margin:0 auto;border-radius:14px;box-shadow:0 1px 4px #0003;background:repeating-linear-gradient(90deg,#f1d6b0 0 38px,#ecceA4 38px 40px,#f4dcb9 40px 94px,#eacb9f 94px 96px)}
+.tbl{position:absolute;border:3px solid #66666a;background:#fff;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:24px;line-height:1.05;touch-action:manipulation}
+.tbl small{font-size:12px;font-weight:700;white-space:nowrap}
+.tbl.busy{background:var(--yel)}
+.tbl.draft{border-style:dashed;border-color:var(--blue);border-width:4px}
+.tbl.sel{outline:5px solid var(--blue)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.chip{padding:12px;text-align:left;border-radius:12px;background:var(--yel);box-shadow:0 1px 4px #0003}
+.chip b{display:block;font-size:17px}
+.split{flex:1;min-height:0;display:flex}
+.split>.col{display:flex;flex-direction:column;min-width:0;min-height:0}
+.floorbar .map{max-width:min(100%,calc(100dvh - 225px))}
+/* zamówienie */
+.seg{display:flex;background:#fff;flex:none;padding:6px;gap:6px}
+.seg button{flex:1;padding:11px;border-radius:10px;font-weight:700;background:var(--bg)}
+.seg button.on{background:var(--blue);color:#fff}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none;scrollbar-width:none}
+.cats button{flex:none;padding:11px 15px;border-radius:30px;background:#fff;font-weight:700;box-shadow:0 1px 3px #0002;white-space:nowrap}
+.cats button.on{background:var(--ink);color:#fff}
+.bar .cats{flex-wrap:wrap;overflow:visible}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;align-content:start;padding-top:2px}
+.prod{background:#fff;border-radius:12px;box-shadow:0 1px 4px #0002;padding:10px 12px;min-height:88px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left}
+.prod:not(.in):active,.tbl:active,.btn:active,.key:active{transform:scale(.96)}
+.prod b{font-size:16px;line-height:1.2}
+.prod>span{display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--mut);font-weight:700}
+.prod.in{outline:3px solid var(--blue)}
+div.prod{cursor:pointer;user-select:none;touch-action:manipulation}
+.tctl{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px}
+.tctl>div{display:flex;align-items:center;gap:4px}
+.tctl button{width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue-d);display:inline-flex;align-items:center;justify-content:center}
+.tctl button:disabled{opacity:.35}
+.tctl .tq{min-width:22px;text-align:center;font-size:18px;color:var(--ink)}
+.tctl .ms{font-size:24px;vertical-align:middle}
+body[data-tile=s] .tctl button{width:34px;height:34px}
+.tctl>div{flex:1;justify-content:space-between}
+.tctl button{width:48px;height:44px}
+.prod .tmods{width:100%;min-height:46px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.tsum{font-size:13px;font-weight:700;color:var(--blue-d)}
+body[data-tile=s] .prod .tmods{min-height:40px;font-size:13px;gap:3px}
+.addmods{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:5px;padding:7px 12px;border-radius:9px;background:var(--soft);color:var(--blue-d);font-weight:700;font-size:14px}
+#modal.mid{align-items:center;padding:12px}
+#modal.mid .sheet{border-radius:16px}
+.chooser{padding:14px 12px;display:flex;flex-direction:column;gap:10px;flex:none}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px}
+.choices .btn{min-height:66px;flex-direction:column;gap:0;font-size:18px;padding:6px}
+.choices small{font-size:13px;font-weight:600;opacity:.9}
+.line.pick{cursor:pointer;user-select:none;touch-action:manipulation;min-height:62px}
+.line.pick.on{background:#dcecfa}
+.line.pick .mark{font-size:28px;color:var(--blue)}
+.prod>span>span:first-child{margin-right:auto}
+.code{background:#66727d;color:#fff;border-radius:5px;font-size:12px;padding:1px 6px}
+.left{background:#ffe3c4;color:#8a4300;border-radius:5px;font-size:12px;padding:1px 6px}
+.qty{background:var(--blue);color:#fff;border-radius:20px;font-size:13px;padding:0 8px}
+.ticketpane{width:380px;flex:none;background:#fff;border-left:1px solid var(--line)}
+.line{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line)}
+.line .grow{flex:1;min-width:0}.line .grow b{font-weight:600}
+.line .sum{font-weight:700;white-space:nowrap}
+.mods{font-size:13px;color:var(--mut)}
+.sech{padding:8px 12px;font-size:13px;font-weight:800;background:var(--bg);color:var(--mut)}
+.sech.new{background:#dcecfa;color:var(--blue-d)}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:40px;height:40px;border-radius:10px;background:var(--soft);font-size:22px;font-weight:700;color:var(--blue-d)}
+.step b{min-width:26px;text-align:center}
+.foot{flex:none;padding:10px 12px;background:#fff;box-shadow:0 -1px 6px #0002;display:flex;flex-direction:column;gap:8px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.empty{padding:28px 16px;text-align:center;color:var(--mut)}
+/* podgląd zamówień */
+main{position:relative}
+.orderscroll{padding-bottom:100px}
+.orders{display:flex;gap:12px;align-items:flex-start}
+.orders>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.order{position:relative;flex:none;border-radius:6px}
+.obody{display:block;width:100%;text-align:left;padding:12px 12px 10px;color:#555d64;font-size:17px;overflow-wrap:anywhere}
+.obody h3{font-size:22px;line-height:1.2;padding-right:30px}
+.oago{font-size:13px;color:#8b959d;margin-bottom:4px}
+.oline{display:flex;gap:7px;line-height:1.3}
+.oline>div{min-width:0}
+.oline .code{vertical-align:2px}
+.oline small{display:block;color:var(--green);font-weight:700}
+.oline.paid{opacity:.5}
+.odraft{margin-top:6px;padding:4px 6px;border:2px dashed var(--blue);border-radius:8px;color:var(--blue-d)}
+.ofoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;margin-top:12px;color:#76818a}
+.omore{position:absolute;top:4px;right:0;width:44px;height:44px;font-size:24px;font-weight:900;color:#8b959d}
+.opay{width:100%;min-height:50px;border-top:1px solid var(--line);font-weight:800;text-transform:uppercase;color:var(--blue-d)}
+.opay:active,.obody:active{background:var(--soft)}
+.fab{position:absolute;right:16px;bottom:16px;width:68px;height:68px;border-radius:50%;background:#5cb85c;color:#fff;font-size:36px;font-weight:700;box-shadow:0 4px 12px #0005}
+.opt.used{background:var(--yel)}
+/* okna */
+#modal:empty{display:none}
+#modal{position:fixed;inset:0;background:#0b1b2899;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:96vh;max-height:96dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.bar~#modal,body.isbar #modal{align-items:center}
+body.isbar .sheet{border-radius:16px;max-width:640px}
+body.isbar .sheet.full{max-width:1000px;height:96dvh}
+.sheet.full{height:100vh;height:100dvh;max-height:100dvh;border-radius:0}
+body.isbar .sheet.full{border-radius:16px}
+.sheet>h3{background:var(--blue);color:#fff;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:18px;min-height:56px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.opt{min-height:54px;border-radius:11px;background:#fff;border:3px solid transparent;font-weight:600;padding:6px 8px;box-shadow:0 1px 3px #0002}
+.opt small{display:block;color:var(--mut)}
+.opt.on{border-color:var(--blue);background:#dcecfa}
+input[type=text],input[type=number],input:not([type]),select,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff}
+textarea{resize:vertical;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+label.check{display:flex;gap:10px;align-items:center;font-size:16px;min-height:44px}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+.modrow{display:grid;grid-template-columns:1fr 76px 54px 40px;gap:6px;margin-bottom:6px;align-items:center}
+.modrow input[type=checkbox]{justify-self:center}
+/* płatność */
+.paywrap{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+body.isbar .paywrap{flex-direction:row;overflow:hidden}
+body.isbar .paywrap>div{flex:1;overflow-y:auto;min-height:0}
+.due{text-align:center;padding:12px}
+.due strong{display:block;font-size:42px;line-height:1.1}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.methods .btn{min-height:84px;font-size:20px;flex-direction:column;gap:0}
+.cashbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;text-align:center}
+.cashbox div{background:#fff;border-radius:12px;padding:8px}
+.cashbox strong{display:block;font-size:28px}
+.cashbox .change{background:#def3e3;color:#17622e}
+.cashbox .short{background:#fbe3e2;color:var(--red)}
+.quick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:10px 0}
+.quick button{min-height:46px;border-radius:10px;background:#dcecfa;font-weight:800;color:var(--blue-d)}
+.quick button:first-child{font-size:13px}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.key{min-height:clamp(46px,7.5vh,68px);border-radius:12px;background:#fff;font-size:27px;font-weight:700;box-shadow:0 1px 3px #0003}
+.huge{font-size:54px;font-weight:900;color:#17622e;line-height:1.1}
+#toast{pointer-events:none;position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:40;width:max-content;max-width:92vw;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;box-shadow:0 4px 16px #0005;text-align:center}
+#toast:empty{display:none}#toast.err{background:var(--red)}
+#busy{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#fff6}
+#busy.on{display:flex}
+#busy::after{content:"";width:52px;height:52px;border-radius:50%;border:6px solid var(--blue);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.login{margin:auto;width:min(340px,92vw);text-align:center}
+.ms{font-family:'Material Symbols Rounded';font-weight:400;font-style:normal;font-size:1.25em;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;width:1em;height:1em;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:-.22em;flex:none;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;user-select:none}
+nav button i .ms{font-size:26px}nav button.on i .ms{font-variation-settings:'FILL' 1}
+.hbtn .ms,.omore .ms{font-size:1.2em;vertical-align:middle}
+.fab .ms{font-size:40px;vertical-align:middle}
+.step button .ms{font-size:26px;vertical-align:middle}
+.key .ms{font-size:1.1em;vertical-align:middle}
+.methods .btn .ms{font-size:34px}
+.setlink i .ms{font-size:28px}
+#toast .ms{margin-right:6px;vertical-align:-.3em}
+.pw{position:relative;margin:18px 0 12px}
+.pw input{width:100%;min-height:56px;padding:10px 54px 10px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:20px}
+.pw input:focus{outline:0;border-color:var(--blue)}
+.pw button{position:absolute;right:4px;top:6px;width:46px;height:44px;border-radius:10px;color:var(--mut)}
+.login .ms.lock{font-size:46px;color:var(--blue);margin-bottom:6px}
+.pin{font-size:34px;letter-spacing:8px;min-height:52px}
+#print{display:none}
+/* ustawienia */
+.box{padding:14px;margin-bottom:12px}
+.box h2{margin:0 0 4px}
+.scope{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:4px 2px 6px}
+.setlink{width:100%;text-align:left;min-height:64px}
+.setlink i{font-style:normal;font-size:24px;width:34px;text-align:center}
+.setlink b{font-size:17px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px;overflow-x:auto;font:min(12px,2.6vw)/1.35 ui-monospace,Menlo,'DejaVu Sans Mono',monospace;white-space:pre}
+.paper>div{width:calc(var(--w)*1ch);margin:0 auto}
+.paper>div.pbig{font-size:200%;line-height:1.2;width:calc(var(--w)*.5ch)}
+.order.late{box-shadow:0 0 0 3px var(--red)}
+.order.late .oago:first-of-type{color:var(--red);font-weight:800}
+.nocodes .code{display:none}
+body[data-tile=s] .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px}
+body[data-tile=s] .prod{min-height:68px;padding:7px 8px}body[data-tile=s] .prod b{font-size:14px}body[data-tile=s] .prod>span{font-size:13px;flex-wrap:wrap}
+body[data-tile=l] .grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+body[data-tile=l] .prod{min-height:112px}body[data-tile=l] .prod b{font-size:20px}
+/* niski ekran poziomy (np. telefon obrócony) */
+@media (max-height:560px){
+  header{min-height:42px;padding:2px 10px}.hbtn{height:38px}
+  .banner{font-size:11px;padding:1px 8px}
+  .bar nav button{padding:7px 4px;font-size:14px}
+  .floorbar .map{max-width:min(100%,max(220px,calc(100dvh - 125px)))}
+  .bar .cats{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px}
+  .bar .cats button{padding:8px 13px}
+  .ticketpane .foot{flex-direction:row;flex-wrap:wrap;gap:6px;padding:6px 8px}
+  .ticketpane .foot>*{flex:1 1 100%}
+  .ticketpane .foot>.btn,.ticketpane .foot>.row:last-child{flex:1 1 40%}
+  .ticketpane .foot .btn{font-size:15px;padding:6px}
+  body.isbar .sheet.full{height:100dvh;max-height:100dvh;border-radius:0}
+  .sheet>h3{min-height:42px}.sheet .foot{padding:6px 10px}
+  .btn.big{min-height:46px;font-size:17px}
+  body.isbar .paywrap{padding:8px;gap:8px}
+  .due{padding:6px}.due strong{font-size:30px}.cashbox strong{font-size:22px}.huge{font-size:40px}
+  .quick{margin:0 0 6px;gap:5px}.quick button{min-height:34px}
+  .keys{gap:5px}.key{min-height:36px;font-size:22px}
+  .methods .btn{min-height:60px}
+  .choices .btn{min-height:48px;font-size:16px}
+}
+@media print{body>*{display:none!important}#print{display:block!important;font:12px/1.3 monospace;white-space:pre-wrap;color:#000}html,body{background:#fff;height:auto}}
+.line .tap{cursor:pointer;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+</style>
+<div id="app"></div><div id="modal"></div><div id="toast" role="status"></div><div id="busy"></div><div id="print"></div>
+<script src="config.js"></script>
+<script type="module">
+const SANDBOX = false;
+/* ───── Baza danych: Firestore albo tryb demo (pamięć urządzenia) ───── */
+const CFG = window.FILEMON_CONFIG || {};
+const DEMO = !CFG.firebase;
+const lsGet = (k,d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const clone = o => o === undefined ? undefined : JSON.parse(JSON.stringify(o));
+
+function demoDB(){
+  const KEY = 'filemon_demo_v1';
+  let mem = lsGet(KEY, {});
+  const subs = new Set();
+  const read = p => clone(mem[p] ?? null);
+  const list = (col, where) => Object.keys(mem).filter(k => k.startsWith(col+'/'))
+    .map(k => ({...clone(mem[k]), id:k.slice(col.length+1)}))
+    .filter(d => !where || (where.length === 3 ? d[where[0]] >= where[1] && d[where[0]] <= where[2] : d[where[0]] === where[1]));
+  const emit = () => subs.forEach(f => f());
+  addEventListener('storage', e => { if (e.key === KEY) { mem = lsGet(KEY, {}); emit(); } });
+  const sub = f => { subs.add(f); queueMicrotask(f); return () => subs.delete(f); };
+  return {
+    watchDoc:(p,cb) => sub(() => cb(read(p))),
+    watchCol:(c,cb,where) => sub(() => cb(list(c,where))),
+    async tx(fn){
+      mem = lsGet(KEY, mem);
+      const writes = [];
+      const out = await fn({ get:async p => read(p), set:(p,d) => writes.push([p,clone(d)]), del:p => writes.push([p,null]) });
+      for (const [p,d] of writes) { if (d === null) delete mem[p]; else mem[p] = d; }
+      lsSet(KEY, mem); if (writes.length) emit();
+      return out;
+    }
+  };
+}
+
+async function firebaseDB(onAuth){
+  const base = 'https://www.gstatic.com/firebasejs/13.4.0/firebase-';
+  const [A, Au, F] = await Promise.all(['app','auth','firestore'].map(m => import(base+m+'.js')));
+  const app = A.initializeApp(CFG.firebase);
+  const auth = Au.getAuth(app);
+  let fs;
+  try { fs = F.initializeFirestore(app, {ignoreUndefinedProperties:true, localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})}); }
+  catch { fs = F.getFirestore(app); }
+  const ref = p => F.doc(fs, ...p.split('/'));
+  const fail = e => { console.error(e); toast(e.code === 'permission-denied' ? 'Brak dostępu do bazy — sprawdź reguły i konto' : 'Błąd bazy: '+(e.code||e.message), true); };
+  Au.onAuthStateChanged(auth, u => onAuth(!!u));
+  return {
+    login:pin => Au.signInWithEmailAndPassword(auth, CFG.loginEmail, pin),
+    logout:() => Au.signOut(auth),
+    watchDoc:(p,cb) => F.onSnapshot(ref(p), s => { if (!s.exists() && s.metadata.fromCache) return; cb(s.exists() ? s.data() : null); }, fail),
+    watchCol:(c,cb,where) => F.onSnapshot(!where ? F.collection(fs,c) : F.query(F.collection(fs,c), ...(where.length === 3
+        ? [F.where(where[0],'>=',where[1]), F.where(where[0],'<=',where[2])] : [F.where(where[0],'==',where[1])])),
+      s => cb(s.docs.map(d => ({...d.data(), id:d.id}))), fail),
+    tx:fn => F.runTransaction(fs, t => fn({
+      get:async p => { const s = await t.get(ref(p)); return s.exists() ? s.data() : null; },
+      set:(p,d) => t.set(ref(p), d), del:p => t.delete(ref(p)) }))
+  };
+}
+
+/* ───── Menu startowe (przeniesione z dotychczasowej aplikacji) ───── */
+function seedMenu(){
+  // atrybut: "nazwa|cena|1" — trzecie pole = można wybrać tylko jeden z tak oznaczonych
+  const M = list => (list||[]).map(s => { const [n,p,x] = s.split('|'); return {n, p:Math.round((+p||0)*100), x:!!x}; });
+  let i = 0;
+  const P = (name, price, code, mods) => ({id:'p'+(++i), name, price:price*100, code:code||'', mods:M(mods)});
+  const C = (id, name, mods, items) => ({id, name, mods:M(mods), items});
+  const mleko = ['Na zimno','Bez laktozy','Mleko roślinne'];
+  const galka = [...mleko,'Gałka lodów|4','Bez bitej śmietany'];
+  return {cats:[
+    C('ciasta','Ciasta',['Dodatkowa gałka lodów|4'],[
+      P('Brownie',24,'',['Bez konfitury','Bez bitej śmietany','Bez lodów']),
+      P('Torcik pistacjowy z maliną',23), P('Tarta z białej czekolady',21),
+      P('Baskijski',23), P('Baskijski pistacjowy',23)]),
+    C('kawy','Kawy tradycyjne',['Dodatkowy syrop|4','+ shot espresso|4'],[
+      P('Espresso',9,'45'), P('Espresso doppio',11,'46'),
+      P('Latte macchiato',15,'49',['Na zimno','Mleko roślinne','Bez laktozy','Cukier']),
+      P('Cappuccino',13,'47',['Mała||1','Średnia|2|1','Duża|4|1','Bez laktozy','Mleko roślinne','Cukier']),
+      P('Americano',13,'48',['Mała||1','Duża|2|1','Mleko','Cukier','Na zimno']),
+      P('Flat white',17,'50',['Bez laktozy','Mleko roślinne','Na zimno']),
+      P('Mr. Black',10,'51',['Mleko']), P('Affogato',15,'52')]),
+    C('smakowe','Kawy smakowe',['+ shot espresso|4'],[
+      P('Karmelek',19,'27',galka), P('Kokosówka',19,'43',galka), P('Kinder Bueno kawa',21,'29',galka),
+      P('Koci miętka',22,'28',[...mleko,'Dodatkowa gałka lodów|4']),
+      P('Cynamon',19,'32',[...mleko,'Gałka lodów|4']),
+      P('Vanilla latte',22,'30',[...mleko,'Bez lodów waniliowych','Dodatkowa gałka lodów|4']),
+      P('Pistacjowa',21,'44',galka), P('Różane cappuccino',21,'31',[...mleko,'Gałka lodów|4'])]),
+    C('herbaty','Herbaty',[],[
+      P('Adela',19,'33',['Bez rozmarynu']), P('Kot w butach',20,'36'), P('Hugo Boss',20,'39'),
+      P('Rudzia',20,'34'), P('Adopciak',19,'38',['Bez rozmarynu']), P('Zosia',20,'37'),
+      P('Ulubieniec Zuzy',23,'40'), P('Herbata czarna',14), P('Herbata biała',14), P('Herbata zielona',14),
+      P('Herbata owocowa',14), P('Herbata miętowa',14), P('Leśny kot',20,'41')]),
+    C('dzieci','Dla dzieci i smakoszy',[],[
+      P('Filemon',17,'',['Bez bitej śmietany','Bez laktozy','Mleko roślinne']),
+      P('Malinowy Filemon',20,'',['Bez bitej śmietany']),
+      P('Filemon na bogato',20,'',['Mniej śmietany','Bez posypki','Dodatkowa gałka lodów|4']),
+      P('Lemoniada',15,'',['Cytrynowa||1','Kwiat czarny bez|1|1','Malinowa|1|1','Lawendowa|2|1','Malina-aloes|4|1','Owoce leśne|3|1']),
+      P('Szklanka wody',0)]),
+    C('matcha','Matcha',['Bez laktozy','Roślinne','Na zimno','Z miodem'],[
+      P('Matcha klasyczna',23), P('Matcha z syropem',23,'',['Karmel||1','Kokos||1','Wanilia||1']),
+      P('Owsiana matcha latte malinowa',23)]),
+    C('tosty','Tosty',['Bez sałatki'],[
+      P('Tosty serowe',23), P('Tosty ser-szynka',23), P('Tosty na ostro',24),
+      P('Tosty włoskie',24,'',['Bez bazylii']), P('Croissant',12)])
+  ]};
+}
+function seedSettings(){
+  const T = (n,x,y,w=15.7,h=15.7) => ({n,x,y,w,h});
+  return {...DEFAULTS, tables:[
+    T('4',11.3,11.3,22.2,11), T('5',48.2,9.1), T('6',76.2,14.7),
+    T('3',5.8,42.7), T('8',37,42.7), T('7',70.7,42.7),
+    T('2',25.9,70.7), T('1',59.5,70.7)]};
+}
+
+/* ───── Obliczenia i operacje na rachunkach (kwoty w groszach) ───── */
+class Info extends Error {}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const dayOf = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const gross = b => b.items.reduce((s,l) => s + l.price*l.qty, 0);
+const supSum = lines => lines.reduce((s,l) => s + (l.sup||0)*l.qty, 0);
+const supQty = lines => lines.reduce((s,l) => s + (l.sup ? l.qty : 0), 0);
+// rabat obejmuje dania, nie opłatę SUP
+const total = b => Math.round(gross(b) * (100 - (b.discount||0)) / 100) + supSum(b.items);
+const balance = b => total(b) - (b.paid||0);
+const unpaidAll = b => Object.fromEntries(b.items.filter(l => l.qty > l.paidQty).map(l => [l.id, l.qty-l.paidQty]));
+
+// ile zapłacić za wybrane pozycje
+function selAmount(b, sel){
+  const left = unpaidAll(b);
+  const every = Object.keys(left).every(id => (sel[id]||0) >= left[id]);
+  if (every) return balance(b);
+  const g = b.items.reduce((s,l) => s + l.price*(sel[l.id]||0), 0);
+  const sup = b.items.reduce((s,l) => s + (l.sup||0)*(sel[l.id]||0), 0);
+  return Math.min(balance(b), Math.round(g * (100-(b.discount||0)) / 100) + sup);
+}
+const shareAmount = (b, people) => people > 1 ? Math.round(balance(b)/people) : balance(b);
+
+function closeBill(t, b){
+  const now = Date.now();
+  t.set('pos_sales/'+b.uid, {...b, closedAt:now, day:dayOf()});
+  t.del('pos_bills/'+b.id);
+}
+
+async function opSend(billId, table, label, cart, device){
+  return db.tx(async t => {
+    const bill = await t.get('pos_bills/'+billId) ||
+      {id:billId, uid:uid(), table, label, createdAt:Date.now(), items:[], payments:[], paid:0, discount:0};
+    const stock = await t.get('pos_config/stock') || {};
+    const need = {};
+    for (const l of cart) need[l.pid] = (need[l.pid]||0) + l.qty;
+    for (const pid in need) if (pid in stock) {
+      const name = cart.find(l => l.pid === pid).name;
+      if (stock[pid] < need[pid]) throw new Info(stock[pid] > 0 ? `${name}: zostało tylko ${stock[pid]} porcji. Popraw zamówienie.` : `${name} — brak porcji. Usuń z zamówienia.`);
+      stock[pid] -= need[pid];
+    }
+    const lines = cart.map(l => ({id:uid(), pid:l.pid, name:l.name, price:l.price, mods:l.mods, note:l.note||'', qty:l.qty, paidQty:0, by:device, sup:bill.table == null ? (l.sup||0) : 0}));
+    bill.items.push(...lines);
+    // bon służy tylko do wydruku, nie jest zapisywany w bazie
+    const ticket = {label:bill.label, createdAt:Date.now(), takeaway:bill.table == null,
+      lines:lines.map((l,i) => ({id:l.id, pid:l.pid, name:l.name, qty:l.qty, price:l.price, code:cart[i].code, mods:l.mods.map(m => m.n), note:l.note}))};
+    t.set('pos_bills/'+billId, bill);
+    t.set('pos_config/stock', stock);
+    return {ticket};
+  });
+}
+
+async function opRemoveOne(billId, lineId){
+  return db.tx(async t => {
+    const b = await t.get('pos_bills/'+billId);
+    const l = b && b.items.find(x => x.id === lineId);
+    if (!l || l.qty <= l.paidQty) throw new Info('Tej pozycji nie można już usunąć.');
+    const stock = await t.get('pos_config/stock') || {};
+    l.qty--;
+    b.items = b.items.filter(x => x.qty > 0);
+    if (total(b) < b.paid) throw new Info('Za ten rachunek zapłacono już więcej — nie można usunąć pozycji.');
+    if (l.pid in stock) { stock[l.pid]++; t.set('pos_config/stock', stock); }
+    if (!b.items.length && !b.payments.length) t.del('pos_bills/'+billId);
+    else if (b.payments.length && balance(b) <= 0) closeBill(t, b);
+    else t.set('pos_bills/'+billId, b);
+  });
+}
+
+// usuwa zamówienie (otwarte albo zamknięte) razem z jego płatnościami — znika z raportu
+async function opDelete(billUid, openId, restock){
+  return db.tx(async t => {
+    const open = openId ? await t.get('pos_bills/'+openId) : null;
+    const isOpen = !!open && (!billUid || open.uid === billUid);
+    const b = isOpen ? open : await t.get('pos_sales/'+billUid);
+    if (!b) throw new Info('To zamówienie już nie istnieje.');
+    const stock = await t.get('pos_config/stock') || {};
+    if (restock) { for (const l of b.items) if (l.pid in stock) stock[l.pid] += l.qty; t.set('pos_config/stock', stock); }
+    for (const p of b.payments) t.del('pos_payments/'+p.id);
+    t.del(isOpen ? 'pos_bills/'+openId : 'pos_sales/'+billUid);
+  });
+}
+// anulowanie z sali: niewysłane pozycje i otwarty rachunek
+function cancelOrder(id){
+  const b = S.bills[id];
+  const done = () => { delete S.carts[id]; saveCarts(); closeModal(); go(S.view === 'bill' ? S.from : S.view); toast('Zamówienie anulowane'); };
+  if (!b) return ask('Anulować zamówienie?', 'Niewysłane pozycje zostaną usunięte.', 'Anuluj zamówienie', done, true);
+  guard(() => ask('Anulować całe zamówienie?', `${b.label}: wszystkie pozycje zostaną usunięte, a porcje wrócą do puli.${b.paid ? ` Przyjęte wpłaty (${zl(b.paid)}) znikną z raportu — pamiętaj o zwrocie pieniędzy.` : ''}`, 'Anuluj zamówienie',
+    async () => { if (await run(async () => { await opDelete(b.uid, id, true); return true; })) done(); }, true));
+}
+// usunięcie z raportu
+function deleteOrder(billUid){
+  const open = Object.values(S.bills).find(b => b.uid === billUid), sale = S.sales.find(b => b.uid === billUid);
+  const b = open || sale;
+  const today = !b || dayOf(new Date(b.createdAt)) === dayOf();
+  guard(() => openModal({view:() => ['Usunąć zamówienie?', pane(`<p><b>${esc(b?.label || 'Zamówienie')}</b>${b?` · ${zl(total(b))}`:''}</p><p style="margin-top:8px">Zamówienie i wszystkie jego płatności znikną z raportu. Tej operacji nie można cofnąć.</p>
+      <label class="check"><input type="checkbox" id="restock" ${today?'checked':''}> Zwróć porcje do puli (dania z limitem)</label>`), '<div class="row"><button class="btn grow" data-a="close">Nie, wróć</button><button class="btn red grow" data-a="m" data-m="yes">Usuń z raportu</button></div>'],
+    on:{yes:async () => { const restock = $('#restock').checked; closeModal();
+      if (await run(async () => { await opDelete(billUid, open?.id, restock); return true; })) { if (open) { delete S.carts[open.id]; saveCarts(); } render(); toast('Usunięto zamówienie'); } }}}));
+}
+
+async function opMove(from, to, table, label, fees={}){
+  return db.tx(async t => {
+    const b = await t.get('pos_bills/'+from);
+    if (!b) throw new Info('Rachunek już nie istnieje.');
+    if (await t.get('pos_bills/'+to)) throw new Info('Ten stolik jest zajęty.');
+    // zmiana „na miejscu ↔ na wynos” przelicza opłatę SUP
+    if ((b.table == null) !== (table == null)) {
+      if (b.payments.length) throw new Info('Część rachunku jest opłacona — nie można zmienić na wynos / na miejscu.');
+      b.items.forEach(l => { l.sup = table == null ? (fees[l.pid]||0) : 0; });
+    }
+    t.set('pos_bills/'+to, {...b, id:to, table, label});
+    t.del('pos_bills/'+from);
+  });
+}
+
+async function opDiscount(billId, pct){
+  return db.tx(async t => {
+    const b = await t.get('pos_bills/'+billId);
+    if (!b) throw new Info('Rachunek już nie istnieje.');
+    if (b.payments.length) throw new Info('Rabat można ustawić tylko przed pierwszą wpłatą.');
+    t.set('pos_bills/'+billId, {...b, discount:pct});
+  });
+}
+
+// req: {mode:'all'|'items'|'equal', sel, people, method:'cash'|'card', amount, given}
+async function opPay(billId, req){
+  const payId = uid();
+  return db.tx(async t => {
+    const b = await t.get('pos_bills/'+billId);
+    if (!b) throw new Info('Ten rachunek został już rozliczony.');
+    let sel = {};
+    if (req.mode === 'all') sel = unpaidAll(b);
+    if (req.mode === 'items') {
+      sel = req.sel;
+      const left = unpaidAll(b);
+      if (Object.keys(sel).some(id => sel[id] > (left[id]||0))) throw new Info('Rachunek się zmienił — wybierz pozycje jeszcze raz.');
+    }
+    const amount = req.mode === 'all' ? balance(b) : req.mode === 'items' ? selAmount(b, sel) : shareAmount(b, req.people);
+    if (amount !== req.amount) throw new Info('Rachunek się zmienił — sprawdź kwotę.');
+    const lines = b.items.filter(l => sel[l.id] > 0).map(l => ({name:l.name, qty:sel[l.id], price:l.price, sup:l.sup||0, mods:l.mods.map(m => m.n)}));
+    // jaka część tej płatności to opłata SUP
+    const supLeft = Math.max(0, supSum(b.items) - (b.supPaid||0));
+    const sup = amount === balance(b) ? supLeft : Math.min(supLeft, req.mode === 'items' ? supSum(lines) : Math.round(supLeft*amount/balance(b)));
+    b.supPaid = (b.supPaid||0) + sup;
+    b.items.forEach(l => { l.paidQty += sel[l.id] || 0; });
+    const pay = {id:payId, at:Date.now(), day:dayOf(), method:req.method, amount, sup,
+      given:req.method === 'cash' ? req.given : amount, change:req.method === 'cash' ? req.given-amount : 0};
+    b.payments.push(pay);
+    b.paid += amount;
+    if (req.mode === 'equal') b.parts = Math.max(1, req.people-1);
+    t.set('pos_payments/'+payId, {...pay, label:b.label, billUid:b.uid, discount:b.discount||0, lines});
+    const closed = balance(b) <= 0;
+    if (closed) closeBill(t, b); else t.set('pos_bills/'+billId, b);
+    return {pay, closed, bill:b, lines};
+  });
+}
+
+/* ───── Stan i pomocnicze ───── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const zl = g => (g/100).toFixed(2).replace('.',',') + ' zł';
+const toGr = s => Math.round(parseFloat(String(s).replace(',','.')||0)*100) || 0;
+const hm = ts => new Date(ts).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+function agoText(ts){
+  const m = Math.max(0, Math.floor((Date.now()-ts)/60000));
+  const f = (n,a,b,c) => n === 1 ? a : n%10 >= 2 && n%10 <= 4 && (n%100 < 12 || n%100 > 14) ? b : c;
+  if (m < 1) return 'przed chwilą';
+  if (m < 45) return `${m} ${f(m,'minutę','minuty','minut')} temu`;
+  if (m < 90) return 'około godziny temu';
+  const h = Math.round(m/60);
+  if (h < 24) return `${h} ${f(h,'godzinę','godziny','godzin')} temu`;
+  const d = Math.round(h/24); return d === 1 ? 'wczoraj' : d+' dni temu';
+}
+
+let db;
+// ustawienia wspólne (w bazie) — brakujące pola uzupełniamy wartościami domyślnymi
+const DEFAULTS = {name:'Filemon Kocia Kawiarnia', address:'', nip:'', phone:'', header:'', footer:'Dziękujemy i zapraszamy ponownie!',
+  bonCodes:false, bonPrices:false, bonName:true, bonFooter:'', showMods:true, supOn:true, sup:30,
+  methods:{cash:true, card:true, blik:false, voucher:false}, quick:[20,50,100,200], discounts:[5,10,15,20,30,50,100], pin:''};
+const opt = () => ({...DEFAULTS, ...S.settings, methods:{...DEFAULTS.methods, ...S.settings?.methods}});
+const METHODS = {cash:['Gotówka','<span class="ms" aria-hidden="true">payments</span>'], card:['Karta','<span class="ms" aria-hidden="true">credit_card</span>'], blik:['BLIK','<span class="ms" aria-hidden="true">smartphone</span>'], voucher:['Voucher','<span class="ms" aria-hidden="true">confirmation_number</span>']};
+const enabledMethods = () => Object.keys(METHODS).filter(m => opt().methods[m]);
+// ustawienia tego urządzenia
+const DEV_DEFAULT = {mode:'auto', name:'', start:'orders', afterSend:'back', sort:'table', late:0, tile:'m', codes:true,
+  printer:'off', width:48, big:true, cut:true, feed:4, polish:'none', codepage:18, autoPrint:false, station:false, copies:1, autoReceipt:false, drawer:false,
+  notify:'bar', beep:true, vibrate:true, awake:'bar'};
+const DEV = Object.assign({id:uid()}, DEV_DEFAULT, lsGet('filemon_device', {}));
+const saveDev = () => lsSet('filemon_device', DEV);
+saveDev();
+const S = {auth:DEMO, menu:null, stock:{}, settings:null, bills:{}, view:DEV.start, from:DEV.start, page:null, period:'today', dFrom:dayOf(), dTo:dayOf(), shown:50, billId:null, tab:'menu', cat:null,
+  carts:lsGet('filemon_carts', {}), day:dayOf(), pays:[], sales:[], pin:'', loaded:false};
+const saveCarts = () => lsSet('filemon_carts', S.carts);
+
+let wide;
+const isBar = () => {
+  if (DEV.mode !== 'auto') return DEV.mode === 'bar';
+  // przy otwartej klawiaturze ekranowej okno maleje — nie przełączamy wtedy widoku
+  if (wide === undefined || !/^(text|number|)$/.test(document.activeElement?.tagName === 'INPUT' ? document.activeElement.type : 'x')) wide = innerWidth >= 700 && innerWidth > innerHeight;
+  return wide;
+};
+const cart = (id = S.billId) => S.carts[id]?.lines || [];
+// opłata SUP: tylko na wynos i tylko dla dań, które jej nie wyłączyły
+const supOf = pid => opt().supOn && !allProducts().find(x => x.p.id === pid)?.p.noSup ? opt().sup : 0;
+const isOut = id => { const x = S.bills[id] || S.carts[id]; return !!x && x.table == null; };
+const cartLines = id => cart(id).map(l => ({...l, sup:isOut(id) ? supOf(l.pid) : 0}));
+const cartSum = id => cart(id).reduce((s,l) => s + l.price*l.qty, 0) + supSum(cartLines(id));
+const cartQty = id => cart(id).reduce((s,l) => s + l.qty, 0);
+const inCart = pid => cart().filter(l => l.pid === pid).reduce((s,l) => s + l.qty, 0);
+const lastLine = pid => { const c = cart(); for (let i = c.length-1; i >= 0; i--) if (c[i].pid === pid) return i; return -1; };
+const avail = pid => pid in S.stock ? S.stock[pid] - inCart(pid) : Infinity;
+const allProducts = () => (S.menu?.cats||[]).flatMap(c => c.items.map(p => ({p,c})));
+const billLabel = id => S.bills[id]?.label || S.carts[id]?.label || 'Rachunek';
+const tableIdOf = n => 't' + n;
+
+function toast(msg, err, icon){
+  const t = $('#toast'); t.innerHTML = `<span class="ms" aria-hidden="true">${icon || (err ? 'error' : 'check_circle')}</span>` + esc(msg); t.className = err ? 'err' : '';
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.textContent = '', err ? 5000 : 2200);
+}
+let busy = false;
+async function run(fn){
+  if (busy) return;
+  if (!DEMO && !navigator.onLine) return toast('Brak internetu — nic nie zapisano', true);
+  busy = true; const b = $('#busy'); const t = setTimeout(() => b.classList.add('on'), 150); b.style.pointerEvents = 'auto';
+  try { return await fn(); }
+  catch (e) {
+    console.error(e);
+    toast(e instanceof Info ? e.message : e.code === 'permission-denied' ? 'Brak dostępu do bazy — sprawdź reguły' : 'Nie zapisano. Sprawdź połączenie i spróbuj ponownie.', true);
+  }
+  finally { busy = false; clearTimeout(t); b.classList.remove('on'); }
+}
+
+let audio;
+function beep(){
+  if (DEV.vibrate) navigator.vibrate?.(200);
+  if (!DEV.beep) return;
+  try {
+    audio ||= new (window.AudioContext||window.webkitAudioContext)(); audio.resume();
+    [0,.22].forEach((d,i) => { const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = i ? 1175 : 880; o.connect(g); g.connect(audio.destination);
+      const t = audio.currentTime + d; g.gain.setValueAtTime(.35,t); g.gain.exponentialRampToValueAtTime(.001,t+.2); o.start(t); o.stop(t+.21); });
+  } catch {}
+}
+
+/* ───── Widoki ───── */
+function render(){
+  const app = $('#app'), bar = isBar();
+  document.body.classList.toggle('isbar', bar);
+  document.body.classList.toggle('nocodes', !DEV.codes);
+  document.body.dataset.tile = DEV.tile;
+  app.className = bar ? 'bar' : 'waiter';
+  const scrolls = {}; app.querySelectorAll('[data-sc]').forEach(e => scrolls[e.dataset.sc] = [e.scrollTop, e.scrollLeft]);
+  if (!S.auth) { if (!$('#pw')) app.innerHTML = loginView(); }
+  else if (!S.menu || !S.settings) app.innerHTML = '<div class="empty" style="margin:auto">Wczytuję…</div>';
+  else {
+    const views = {orders:ordersView, floor:floorView, bill:billView, menu:menuView, report:reportView, settings:settingsView, layout:layoutView};
+    const [title, body, back] = views[S.view]();
+    const nav = navBar();
+    app.innerHTML = `<header>${back?`<button class="hbtn" data-a="back" data-v="${back}" aria-label="Wstecz"><span class="ms" aria-hidden="true">arrow_back</span></button>`:''}<h1>${esc(title)}</h1>${headBtns()}</header>
+      ${DEMO?'<div class="banner">Tryb demo — dane zapisują się tylko na tym urządzeniu</div>':''}
+      ${!navigator.onLine&&!DEMO?'<div class="banner off">Brak internetu — zamówienia i płatności się nie zapiszą</div>':''}
+      ${bar?nav:''}<main>${body}</main>${bar||S.view==='bill'?'':nav}`;
+  }
+  app.querySelectorAll('[data-sc]').forEach(e => { const s = scrolls[e.dataset.sc]; if (s) { e.scrollTop = s[0]; e.scrollLeft = s[1]; } });
+  if (S.view === 'layout') bindDrag();
+}
+const headBtns = () => S.view === 'bill' && S.bills[S.billId] ? '<button class="hbtn" data-a="billMore" aria-label="Opcje rachunku"><span class="ms" aria-hidden="true">more_vert</span></button>' : '';
+function navBar(){
+  const items = [['orders','receipt_long','Zamówienia'],['floor','table_restaurant','Stoły'],['menu','menu_book','Menu'],['report','bar_chart','Raport'],['settings','settings','Ustawienia']];
+  const cur = S.view === 'bill' ? S.from : S.view === 'layout' ? 'settings' : S.view;
+  return `<nav>${items.map(([v,i,t]) => `<button data-a="go" data-v="${v}" class="${cur===v?'on':''}"><i><span class="ms" aria-hidden="true">${i}</span></i>${t}</button>`).join('')}</nav>`;
+}
+function loginView(){
+  return `<form class="login" id="loginf" autocomplete="on">
+    <span class="ms lock" aria-hidden="true">lock</span>
+    <h2>Filemon — stoliki</h2><p class="mut">Wpisz hasło obsługi</p>
+    <div class="pw"><input id="pw" type="password" name="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Hasło" aria-label="Hasło" autofocus>
+      <button type="button" data-a="showPw" aria-label="Pokaż lub ukryj hasło"><span class="ms" aria-hidden="true">visibility</span></button></div>
+    <button type="submit" class="btn blue big wide">Zaloguj się</button></form>`;
+}
+
+function mapHtml(editing){
+  return `<div class="map">${S.settings.tables.map((t,i) => {
+    const id = tableIdOf(t.n), b = S.bills[id], draft = cartQty(id);
+    const cls = editing ? (S.editT === i ? 'sel' : '') : `${b?'busy':''} ${draft?'draft':''}`;
+    return `<button class="tbl ${cls}" style="left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%" ${editing?`data-drag="${i}"`:`data-a="open" data-id="${esc(id)}" data-n="${esc(t.n)}"`}>${esc(t.n)}${!editing&&b?`<small>${zl(balance(b)).replace(',00','')}</small>`:''}${!editing&&draft?'<small>niewysłane</small>':''}</button>`;
+  }).join('')}</div>`;
+}
+function floorView(){
+  const known = new Set(S.settings.tables.map(t => tableIdOf(t.n)));
+  const ids = [...new Set([...Object.keys(S.bills), ...Object.keys(S.carts).filter(id => cartQty(id))])].filter(id => !known.has(id));
+  const left = `<div class="scroll ${isBar()?'floorbar':''}" data-sc="floor">${mapHtml()}
+    <button class="btn blue big wide" data-a="takeaway" style="margin-top:12px"><span class="ms" aria-hidden="true">add</span> Zamówienie na wynos</button>
+    <div class="chips">${ids.map(id => `<button class="chip" data-a="open" data-id="${esc(id)}"><b>${esc(billLabel(id))}</b>${S.bills[id]?zl(balance(S.bills[id])):'niewysłane'}</button>`).join('')}</div>
+    <p class="mut" style="text-align:center;margin-top:10px">Żółty — zajęty · przerywana ramka — niewysłane</p></div>`;
+  return [opt().name, left];
+}
+
+/* ───── Podgląd otwartych zamówień ───── */
+const codeOf = pid => allProducts().find(x => x.p.id === pid)?.p.code || '';
+const colCount = () => Math.max(2, Math.min(6, Math.floor(innerWidth / (isBar() ? 260 : 200))));
+function orderIds(){
+  const ids = [...new Set([...Object.keys(S.bills), ...Object.keys(S.carts).filter(id => cartQty(id))])];
+  const info = id => S.bills[id] || S.carts[id];
+  if (DEV.sort === 'time') return ids.sort((a,b) => (info(a).createdAt||Infinity) - (info(b).createdAt||Infinity) || a.localeCompare(b));
+  // najpierw stoliki według numerów, potem wynosy od najstarszego
+  return ids.sort((a,b) => { const x = info(a), y = info(b);
+    if ((x.table == null) !== (y.table == null)) return x.table == null ? 1 : -1;
+    return x.table == null ? (x.createdAt||Infinity) - (y.createdAt||Infinity) || a.localeCompare(b) : String(x.table).localeCompare(String(y.table), 'pl', {numeric:true}); });
+}
+// takie same pozycje (to samo danie, dodatki i uwaga) pokazujemy w jednym wierszu
+function groupLines(lines){
+  const g = new Map();
+  for (const l of lines) {
+    const k = JSON.stringify([l.pid, l.name, l.mods.map(m => m.n), l.note||'']);
+    const x = g.get(k);
+    if (x) { x.qty += l.qty; x.paidQty += l.paidQty||0; } else g.set(k, {...l, paidQty:l.paidQty||0});
+  }
+  return [...g.values()];
+}
+const orderRow = l => { const code = codeOf(l.pid), done = l.paidQty >= l.qty; return `<div class="oline ${done?'paid':''}"><span>${l.qty}</span><div>${esc(l.name)}${code?` <span class="code">${esc(code)}</span>`:''}
+  ${l.mods.map(m => `<div>z ${esc(m.n)}</div>`).join('')}${l.note?`<div><span class="ms" aria-hidden="true">edit_note</span> ${esc(l.note)}</div>`:''}${l.paidQty?`<small>opłacone ${l.paidQty}</small>`:''}</div></div>`; };
+// ciasta (kategoria z „ciast” w nazwie) zawsze na początku kafelka
+const isCake = pid => /ciast/i.test(allProducts().find(x => x.p.id === pid)?.c.name || '');
+const cakesFirst = lines => [...lines.filter(l => isCake(l.pid)), ...lines.filter(l => !isCake(l.pid))];
+function orderCard(id){
+  const b = S.bills[id], draft = cart(id), table = (b || S.carts[id]).table;
+  const sum = (b ? balance(b) : 0) + cartSum(id);
+  const late = DEV.late && b && Date.now()-b.createdAt >= DEV.late*60000;
+  const sups = supSum([...(b?.items||[]), ...cartLines(id)]);
+  return `<div class="card order ${late?'late':''}" data-order="${esc(id)}">
+    <button class="obody" data-a="open" data-id="${esc(id)}"><h3>${esc(billLabel(id))}</h3><div class="oago">${b?agoText(b.createdAt):'jeszcze niewysłane'}</div>
+      ${cakesFirst(groupLines(b?.items||[])).map(orderRow).join('')}
+      ${draft.length?`<div class="odraft">${b?'<b>Niewysłane:</b>':''}${cakesFirst(groupLines(draft)).map(orderRow).join('')}</div>`:''}
+      ${sups?`<div class="oago">w tym SUP ${zl(sups)}</div>`:''}
+      ${b?.paid?`<div class="oago">zapłacono ${zl(b.paid)}</div>`:''}
+      <div class="ofoot"><span>${table!=null?'Sala':'Na wynos'}</span><span>${zl(sum)}</span></div></button>
+    ${b?`<button class="omore" data-a="cardMore" data-id="${esc(id)}" aria-label="Opcje zamówienia"><span class="ms" aria-hidden="true">more_vert</span></button>`:''}
+    ${b?`<button class="opay" data-a="cardPay" data-id="${esc(id)}">${draft.length?'Wyślij i zapłać':'Płatność'}</button>`
+       :`<button class="opay" data-a="open" data-id="${esc(id)}">Dokończ zamówienie</button>`}</div>`;
+}
+function ordersView(){
+  const n = colCount(), cols = Array.from({length:n}, () => ({h:0, html:''}));
+  // każdy kafelek trafia do najkrótszej kolumny
+  for (const id of orderIds()) {
+    const all = [...(S.bills[id]?.items||[]), ...cart(id)];
+    const c = cols.reduce((a,b) => b.h < a.h ? b : a);
+    c.html += orderCard(id); c.h += 5 + groupLines(all).reduce((s,l) => s + (l.name.length > 18 ? 2 : 1) + l.mods.length + (l.note?1:0), 0);
+  }
+  const body = cols.some(c => c.html) ? `<div class="orders">${cols.map(c => `<div>${c.html}</div>`).join('')}</div>` : '<div class="empty">Brak otwartych zamówień.<br>Dotknij przycisku <span class="ms" aria-hidden="true">add</span>, aby dodać nowe.</div>';
+  return [opt().name, `<div class="scroll orderscroll" data-sc="orders">${body}</div><button class="fab" data-a="newOrder" aria-label="Nowe zamówienie"><span class="ms" aria-hidden="true">add</span></button>`];
+}
+
+function menuPane(){
+  const cats = S.menu.cats;
+  const cat = cats.find(c => c.id === S.cat) || cats[0];
+  if (!cat) return '<div class="empty">Menu jest puste — dodaj kategorie w zakładce Menu.</div>';
+  const items = cat.items.filter(p => !(p.id in S.stock) || S.stock[p.id] - inCart(p.id) > 0 || inCart(p.id) > 0);
+  return `<div class="cats" data-sc="cats">${cats.map(c => `<button data-a="cat" data-id="${c.id}" class="${c===cat?'on':''}">${esc(c.name)}</button>`).join('')}</div>
+  <div class="scroll" data-sc="grid-${cat.id}"><div class="grid">${items.map(p => { const n = inCart(p.id); return `<div class="prod ${n?'in':''}" role="button" tabindex="0" data-a="prod" data-id="${p.id}">
+    <b>${esc(p.name)}</b><span><span>${zl(p.price)}</span>${p.id in S.stock?`<span class="left">zost. ${S.stock[p.id]-n}</span>`:''}${p.code?`<span class="code">${esc(p.code)}</span>`:''}</span>
+    ${n?`${choicesOf(p.id).length?`<div class="tsum">${cart().filter(l => l.pid === p.id).map(l => `${l.qty}× ${esc(l.mods.filter(m => choicesOf(p.id).some(x => x.n === m.n)).map(m => m.n).join(', ') || '?')}`).join(' · ')}</div>`:''}<div class="tctl"><div><button data-a="prodDec" data-id="${p.id}" aria-label="Mniej"><span class="ms" aria-hidden="true">remove</span></button><b class="tq">${n}</b><button data-a="prodInc" data-id="${p.id}" aria-label="Więcej" ${avail(p.id)<1?'disabled':''}><span class="ms" aria-hidden="true">add</span></button></div></div><button class="tmods" data-a="prodMore" data-id="${p.id}"><span class="ms" aria-hidden="true">tune</span> Dodatki</button>`:''}</div>`; }).join('')}</div>
+    ${items.length?'':'<div class="empty">Brak dostępnych pozycji</div>'}</div>`;
+}
+const modText = l => [l.mods.map(m => m.n + (m.p?` (+${zl(m.p)})`:'')).join(', '), l.note?'notatka: '+l.note:'', l.sup?`SUP +${zl(l.sup)}/szt.`:''].filter(Boolean).join(' · ');
+const supRow = lines => supQty(lines) ? `<div class="line"><div class="grow">Opłata SUP (${supQty(lines)} szt.)</div><span class="sum">${zl(supSum(lines))}</span></div>` : '';
+function linesPane(){
+  const b = S.bills[S.billId], c = cartLines(S.billId);
+  let h = '';
+  if (c.length) h += '<div class="sech new">NOWE — jeszcze niewysłane</div>' + c.map((l,i) => `<div class="line"><div class="grow tap" data-a="editLine" data-i="${i}"><b>${esc(l.name)}</b><div class="mods">${esc(modText(l))}</div><span class="addmods"><span class="ms" aria-hidden="true">tune</span> Dodatki / uwaga</span></div>
+    <div class="step"><button data-a="cartDec" data-i="${i}" aria-label="Mniej"><span class="ms" aria-hidden="true">remove</span></button><b>${l.qty}</b><button data-a="cartInc" data-i="${i}" aria-label="Więcej"><span class="ms" aria-hidden="true">add</span></button></div><span class="sum">${zl(l.price*l.qty)}</span></div>`).join('');
+  if (b?.items.length) h += '<div class="sech">NA RACHUNKU</div>' + b.items.map(l => `<div class="line"><b>${l.qty}×</b><div class="grow"><b>${esc(l.name)}</b><div class="mods">${esc(modText(l))}${l.paidQty?` · <b>opłacone ${l.paidQty}</b>`:''}</div></div><span class="sum">${zl(l.price*l.qty)}</span>
+    <div class="step"><button data-a="remove" data-id="${l.id}" ${l.paidQty>=l.qty?'disabled':''} aria-label="Usuń jedną sztukę"><span class="ms" aria-hidden="true">close</span></button></div></div>`).join('');
+  if (h) h += '<div style="padding:18px 12px"><button class="btn wide" data-a="cancelOrder" style="color:var(--red)"><span class="ms" aria-hidden="true">delete</span> Anuluj całe zamówienie</button></div>';
+  return h || '<div class="empty">Wybierz pozycje z menu</div>';
+}
+function billTotals(){
+  const b = S.bills[S.billId], sups = supSum([...(b?.items||[]), ...cartLines(S.billId)]);
+  const supInfo = sups ? `<div class="row mut"><span class="grow">w tym opłata SUP</span><span>${zl(sups)}</span></div>` : '';
+  if (!b) return cart().length ? `${supInfo}<div class="total"><span>Razem</span><span>${zl(cartSum(S.billId))}</span></div>` : '';
+  return `${supInfo}${b.discount?`<div class="row"><span class="grow mut">Rabat</span><span>−${b.discount}%</span></div>`:''}
+    ${b.paid?`<div class="row"><span class="grow mut">Zapłacono</span><span>${zl(b.paid)}</span></div>`:''}
+    <div class="total"><span>Do zapłaty</span><span>${zl(balance(b))}</span></div>
+    ${cart().length?`<div class="row mut"><span class="grow">+ niewysłane</span><span>${zl(cartSum(S.billId))}</span></div>`:''}`;
+}
+function billView(){
+  const b = S.bills[S.billId], n = cartQty(S.billId), title = billLabel(S.billId);
+  const payBtn = (b || n) ? `<button class="btn green big grow" data-a="pay">${n?'Wyślij i zapłać':'Zapłać'} ${zl((b?balance(b):0)+cartSum(S.billId))}</button>` : '';
+  if (isBar()) return [title, `<div class="split"><div class="col" style="flex:1">${menuPane()}</div>
+    <div class="col ticketpane"><div class="scroll" style="padding:0" data-sc="lines">${linesPane()}</div><div class="foot">${billTotals()}
+    ${n?`<button class="btn blue big" data-a="send">Wyślij zamówienie (${n})</button>`:''}<div class="row">${payBtn}</div></div></div></div>`, S.from];
+  const count = (b?b.items.reduce((s,l) => s+l.qty, 0):0) + n;
+  const foot = n ? `<button class="btn blue big wide" data-a="send">Wyślij zamówienie (${n}) · ${zl(cartSum(S.billId))}</button>` : S.tab === 'lines' && b ? `<div class="row">${payBtn}</div>` : '';
+  return [title, `<div class="seg"><button data-a="tab" data-v="menu" class="${S.tab==='menu'?'on':''}"><span class="ms" aria-hidden="true">add</span> Dodaj</button><button data-a="tab" data-v="lines" class="${S.tab==='lines'?'on':''}">Rachunek (${count})</button></div>
+    ${S.tab==='menu'?menuPane():`<div class="scroll" style="padding:0" data-sc="lines">${linesPane()}${b?`<div class="foot" style="box-shadow:none">${billTotals()}${n?`<div class="row">${payBtn}</div>`:''}</div>`:''}</div>`}
+    ${foot?`<div class="foot">${foot}</div>`:''}`, S.from];
+}
+
+function menuView(){
+  return ['Menu', `<div class="scroll" data-sc="menuedit"><div style="max-width:760px;margin:auto">
+  <button class="btn blue wide" data-a="editCat"><span class="ms" aria-hidden="true">add</span> Dodaj nową kategorię</button>
+  ${S.menu.cats.map(c => `<div class="card" style="margin-top:14px"><button class="line wide" style="width:100%;text-align:left;background:var(--soft)" data-a="editCat" data-id="${c.id}"><div class="grow"><b style="font-weight:800;font-size:18px">${esc(c.name)}</b>${c.mods.length?`<div class="mods">dla całej kategorii: ${c.mods.map(m => esc(m.n)).join(', ')}</div>`:''}</div><span class="ms" aria-hidden="true">edit</span></button>
+    ${c.items.map(p => `<div class="line" style="padding:0"><button class="row grow" style="text-align:left;padding:12px" data-a="editProd" data-id="${p.id}"><div class="grow"><b>${esc(p.name)}</b> ${p.code?`<span class="code">${esc(p.code)}</span>`:''}<div class="mods">${p.mods.map(m => esc(m.n)).join(', ')}</div></div>
+      ${p.id in S.stock?`<span class="left" ${S.stock[p.id]<=0?'style="background:var(--red);color:#fff"':''}>${S.stock[p.id]<=0?'wyprzedane':'zost. '+S.stock[p.id]}</span>`:''}<span class="sum">${zl(p.price)}</span></button>
+      ${p.id in S.stock?`<button class="btn ghost" style="margin-right:8px" data-a="refill" data-id="${p.id}">Porcje</button>`:''}</div>`).join('')}
+    <button class="line" style="width:100%;color:var(--blue);font-weight:700" data-a="editProd" data-cat="${c.id}"><span class="ms" aria-hidden="true">add</span> Dodaj nowe danie</button></div>`).join('')}
+  </div></div>`];
+}
+
+const methodSum = (pays, m) => pays.filter(p => !m || p.method === m).reduce((s,p) => s+p.amount, 0);
+const reportMethods = () => Object.keys(METHODS).filter(m => opt().methods[m] || S.pays.some(p => p.method === m));
+const PERIODS = {today:'Dziś', yesterday:'Wczoraj', day:'Wybrany dzień', d7:'Ostatnie 7 dni', d30:'Ostatnie 30 dni', month:'Ten miesiąc', pickMonth:'Wybrany miesiąc', year:'Ten rok', range:'Wybrany okres (od – do)'};
+// zakres dat raportu [od, do] włącznie
+function reportRange(){
+  const today = dayOf(), ago = n => { const d = new Date(); d.setDate(d.getDate()-n); return dayOf(d); };
+  switch (S.period) {
+    case 'yesterday': return [ago(1), ago(1)];
+    case 'day': return [S.day, S.day];
+    case 'd7': return [ago(6), today];
+    case 'd30': return [ago(29), today];
+    case 'month': return [today.slice(0,7)+'-01', today];
+    case 'pickMonth': return [S.day.slice(0,7)+'-01', S.day.slice(0,7)+'-31'];
+    case 'year': return [today.slice(0,4)+'-01-01', today];
+    case 'range': return [S.dFrom, S.dTo].sort();
+    default: return [today, today];
+  }
+}
+const plDate = d => d.split('-').reverse().join('.');
+function periodText(){
+  if (S.period === 'pickMonth') return S.day.slice(0,7).split('-').reverse().join('.');
+  const [a,b] = reportRange(); return a === b ? plDate(a) : `${plDate(a)} – ${plDate(b)}`;
+}
+const fileSpan = () => { if (S.period === 'pickMonth') return S.day.slice(0,7); const [a,b] = reportRange(); return a === b ? a : `${a}_${b}`; };
+// wszystkie zamówienia z okresu: zamknięte rachunki + otwarte teraz (gdy okres obejmuje dzisiaj)
+function orderStats(){
+  const today = dayOf(), [from, to] = reportRange(), now = from <= today && today <= to;
+  const openBills = now ? Object.values(S.bills) : [];
+  const closedVal = S.sales.reduce((s,b) => s+total(b), 0), openVal = openBills.reduce((s,b) => s+total(b), 0);
+  const items = {};
+  [...S.sales, ...openBills].forEach(b => b.items.forEach(l => items[l.name] = (items[l.name]||0) + l.qty));
+  return {now, closed:S.sales.length, open:openBills.length, closedVal, openVal, all:closedVal+openVal,
+    unpaid:openBills.reduce((s,b) => s+balance(b), 0), discounts:[...S.sales, ...openBills].reduce((s,b) => s+gross(b)+supSum(b.items)-total(b), 0), items};
+}
+function reportView(){
+  const pays = [...S.pays].sort((a,b) => b.at-a.at), [from, to] = reportRange(), multi = from !== to;
+  const st = orderStats(), sold = st.items;
+  const sup = pays.reduce((s,p) => s+(p.sup||0), 0), packs = S.sales.reduce((s,b) => s+supQty(b.items), 0);
+  const days = {}; pays.forEach(p => days[p.day] = (days[p.day]||0) + p.amount);
+  const list = multi
+    ? `<h2>Dni (dotknij, aby zobaczyć)</h2><div class="card">${Object.entries(days).sort((a,b) => b[0].localeCompare(a[0])).map(([d,v]) => `<button class="line" style="width:100%;text-align:left" data-a="showDay" data-v="${d}"><div class="grow">${plDate(d)}</div><span class="sum">${zl(v)}</span></button>`).join('')||'<div class="empty">Brak płatności</div>'}</div>`
+    : `<h2>Płatności (dotknij, aby zobaczyć lub poprawić)</h2><div class="card">${pays.map(p => `<button class="line" style="width:100%;text-align:left" data-a="payInfo" data-id="${p.id}"><span>${hm(p.at)}</span><div class="grow">${esc(p.label)}</div><span>${METHODS[p.method][1]}</span><span class="sum">${zl(p.amount)}</span></button>`).join('')||'<div class="empty">Brak płatności</div>'}</div>`;
+  return ['Raport', `<div class="scroll" data-sc="report"><div style="max-width:760px;margin:auto">
+    <select id="period" aria-label="Okres raportu">${Object.entries(PERIODS).map(([v,t]) => `<option value="${v}" ${S.period===v?'selected':''}>${t}</option>`).join('')}</select>
+    ${S.period === 'day' ? `<input type="date" id="day" value="${S.day}" aria-label="Dzień raportu" style="margin-top:10px">` : ''}
+    ${S.period === 'pickMonth' ? `<input type="month" id="rmonth" value="${S.day.slice(0,7)}" aria-label="Miesiąc raportu" style="margin-top:10px">` : ''}
+    ${S.period === 'range' ? `<div class="row"><div class="grow"><label for="dFrom">Od</label><input type="date" id="dFrom" value="${S.dFrom}"></div><div class="grow"><label for="dTo">Do</label><input type="date" id="dTo" value="${S.dTo}"></div></div>` : ''}
+    <p class="mut" style="text-align:center;margin-top:8px">${periodText()}</p>
+    <div class="card due" style="margin-top:10px"><span class="mut">Wszystkie zamówienia${st.now?' (z otwartymi)':''}</span><strong>${zl(st.all)}</strong>
+      <div class="cashbox" style="margin-top:8px"><div style="background:var(--bg)">Zamknięte (${st.closed})<strong>${zl(st.closedVal)}</strong></div><div style="background:var(--bg)">Otwarte teraz (${st.open})<strong>${zl(st.openVal)}</strong></div></div>
+      <div class="mut" style="margin-top:8px">Zamówień razem: <b>${st.closed+st.open}</b>${st.closed+st.open?` · średnio ${zl(Math.round(st.all/(st.closed+st.open)))}`:''}${st.open?` · do zapłaty: <b>${zl(st.unpaid)}</b>`:''}</div>
+      ${st.discounts?`<div class="mut">Udzielone rabaty: ${zl(st.discounts)}</div>`:''}</div>
+    <div class="card due" style="margin-top:10px"><span class="mut">Przyjęte płatności</span><strong>${zl(methodSum(pays))}</strong>
+      <div class="cashbox" style="margin-top:8px">${reportMethods().map(m => `<div style="background:var(--bg)">${METHODS[m][1]} ${METHODS[m][0]}<strong>${zl(methodSum(pays,m))}</strong></div>`).join('')}</div>
+      <div class="mut" style="margin-top:8px">Opłata SUP pobrana: <b>${zl(sup)}</b> · sztuk na wynos z opłatą: ${packs}</div></div>
+    ${SANDBOX?'':'<button class="btn wide" data-a="csv" style="margin-top:10px"><span class="ms" aria-hidden="true">download</span> Pobierz CSV</button>'}
+    ${DEV.printer!=='off'?'<button class="btn wide" data-a="printDay" style="margin-top:10px"><span class="ms" aria-hidden="true">print</span> Drukuj podsumowanie</button>':''}
+    ${orderList(st, multi)}
+    ${list}
+    <h2>Zamówione pozycje (wszystkie zamówienia${st.now?', także otwarte':''})</h2><div class="card">${Object.entries(sold).sort((a,b) => b[1]-a[1]).map(([n,q]) => `<div class="line"><div class="grow">${esc(n)}</div><span class="sum">${q} szt.</span></div>`).join('')||'<div class="empty">Brak</div>'}</div>
+  </div></div>`];
+}
+
+// zamówienia z okresu — stąd można zobaczyć szczegóły i usunąć
+const reportOrders = now => [...(now ? Object.values(S.bills) : []), ...[...S.sales].sort((a,b) => b.closedAt-a.closedAt)];
+function orderList(st, multi){
+  const all = reportOrders(st.now);
+  const when = b => { const d = new Date(b.closedAt || b.createdAt); return (multi ? plDate(dayOf(d)).slice(0,5)+' ' : '') + hm(d.getTime()); };
+  return `<h2>Zamówienia (dotknij, aby zobaczyć lub usunąć)</h2><div class="card">${all.slice(0,S.shown).map(b => `<button class="line" style="width:100%;text-align:left;min-height:54px" data-a="orderInfo" data-uid="${b.uid}"><span>${when(b)}</span><div class="grow">${esc(b.label)}${b.closedAt?'':' <span class="left">otwarte</span>'}</div><span class="sum">${zl(total(b))}</span><span class="ms" aria-hidden="true">chevron_right</span></button>`).join('') || '<div class="empty">Brak zamówień</div>'}
+    ${all.length > S.shown ? `<button class="line" style="width:100%;color:var(--blue);font-weight:700;justify-content:center" data-a="moreOrders">Pokaż więcej (${all.length - S.shown})</button>` : ''}</div>`;
+}
+function orderInfo(uid){
+  const b = [...Object.values(S.bills), ...S.sales].find(x => x.uid === uid); if (!b) return;
+  openModal({view:() => [`${b.label} · ${plDate(dayOf(new Date(b.createdAt)))} ${hm(b.createdAt)}`, pane(`<div class="card">${b.items.map(l => `<div class="line"><b>${l.qty}×</b><div class="grow">${esc(l.name)}<div class="mods">${esc(modText(l))}</div></div><span class="sum">${zl(l.price*l.qty)}</span></div>`).join('')}${supRow(b.items)}</div>
+      <div class="due"><strong>${zl(total(b))}</strong>${b.payments.length ? b.payments.map(p => `${METHODS[p.method][0]} ${zl(p.amount)}`).join(' · ') : 'bez płatności'}${b.discount?` · rabat ${b.discount}%`:''}</div>`),
+    '<button class="btn wide" data-a="m" data-m="del" style="color:var(--red)"><span class="ms" aria-hidden="true">delete</span> Usuń zamówienie z raportu</button>'],
+    on:{del:() => { closeModal(); deleteOrder(uid); }}});
+}
+
+function layoutView(){
+  const t = S.settings.tables[S.editT];
+  return ['Układ stolików', `<div class="scroll" data-sc="layout"><p class="mut" style="text-align:center;margin-bottom:8px">Przeciągnij stolik palcem. Dotknij, aby wybrać.</p>
+    <div style="max-width:min(100%,62vh);margin:auto">${mapHtml(true)}
+    <div class="row" style="margin-top:12px"><button class="btn blue grow" data-a="addTable"><span class="ms" aria-hidden="true">add</span> Dodaj stolik</button></div>
+    ${t?`<div class="row" style="margin-top:10px"><button class="btn grow" data-a="renameTable">Numer: ${esc(t.n)}</button><button class="btn grow" data-a="shapeTable">Kształt</button><button class="btn" data-a="delTable" style="color:var(--red)">Usuń</button></div>`:''}</div></div>`, 'settings'];
+}
+const saveSettings = fn => run(() => db.tx(async t => { const s = await t.get('pos_config/settings') || seedSettings(); fn(s); t.set('pos_config/settings', s); }));
+function bindDrag(){
+  document.querySelectorAll('[data-drag]').forEach(el => el.onpointerdown = e => {
+    e.preventDefault(); const i = +el.dataset.drag, t = S.settings.tables[i], r = el.parentElement.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY, ox = t.x, oy = t.y; let moved = false, x = ox, y = oy;
+    el.setPointerCapture(e.pointerId); S.dragging = true;
+    el.onpointermove = m => { if (!moved && Math.hypot(m.clientX-sx, m.clientY-sy) < 6) return; moved = true;
+      x = Math.min(100-t.w, Math.max(0, ox+(m.clientX-sx)/r.width*100)); y = Math.min(100-t.h, Math.max(0, oy+(m.clientY-sy)/r.height*100));
+      el.style.left = x+'%'; el.style.top = y+'%'; };
+    el.onpointerup = el.onpointercancel = () => { S.dragging = false; el.onpointermove = null; S.editT = i;
+      if (moved) { t.x = +x.toFixed(1); t.y = +y.toFixed(1); saveSettings(s => { const q = s.tables.find(v => v.n === t.n); if (q) { q.x = t.x; q.y = t.y; } }); }
+      render(); };
+  });
+}
+
+/* ───── Drukowanie ───── */
+const PL = {ą:0xa5,ć:0x86,ę:0xa9,ł:0x88,ń:0xe4,ó:0xa2,ś:0x98,ź:0xab,ż:0xbe,Ą:0xa4,Ć:0x8f,Ę:0xa8,Ł:0x9d,Ń:0xe3,Ó:0xe0,Ś:0x97,Ź:0x8d,Ż:0xbd};
+// usuwa znaki, których drukarka nie ma (np. emoji)
+const clean = s => [...String(s)].filter(c => (c >= ' ' && c <= '~') || c in PL || c === '\n').join('').trim();
+const ascii = c => (c >= ' ' && c <= '~') ? c : c === 'ł' ? 'l' : c === 'Ł' ? 'L' : c.normalize('NFD').replace(/[^\x20-\x7e]/g,'');
+const encodeText = s => [...String(s)].map(c => DEV.polish === 'cp852' && c in PL ? String.fromCharCode(PL[c]) : ascii(c)).join('');
+const cols = (a,b,w) => { a = clean(a).slice(0, w-clean(b).length-1); b = clean(b); return a + ' '.repeat(Math.max(1, w-a.length-b.length)) + b; };
+function wrap(s,w){ const out=[]; let l=''; for (const word of s.split(' ')) { if ((l+' '+word).trim().length > w && l) { out.push(l); l = word; } else l = (l+' '+word).trim(); } out.push(l); return out; }
+const isBig = o => o.big && DEV.big && DEV.printer !== 'browser';
+const pw = big => big && isBig({big}) ? Math.floor(DEV.width/2) : DEV.width;
+const dashes = () => ['-'.repeat(DEV.width)];
+
+// wiersz: [tekst, {big, center, bold}]
+function rowLines([text, o={}]){
+  const w = isBig(o) ? Math.floor(DEV.width/2) : DEV.width;
+  return String(text).split('\n').flatMap(part => part.length > w ? wrap(clean(part), w) : [part]);
+}
+// jobs: lista wydruków (każdy kończy się odcięciem papieru); drawer: otwarcie szuflady
+function sendPrint(jobs, {drawer=false}={}){
+  if (DEV.printer === 'off') return toast('Włącz drukarkę: Ustawienia → Wydruk', true);
+  if (SANDBOX) return toast('W podglądzie nie drukuje. W działającej aplikacji wydruk trafi na drukarkę.');
+  if (DEV.printer === 'browser') {
+    if (!jobs.length) return;
+    $('#print').textContent = jobs.map(rows => rows.map(r => r[0]).join('\n')).join('\n\n\n'); window.print(); return;
+  }
+  let out = '\x1b@\x1bt' + String.fromCharCode(DEV.polish === 'cp852' ? DEV.codepage : 0);
+  if (drawer) out += '\x1bp\x00\x19\xfa';
+  for (const rows of jobs) {
+    for (const row of rows) {
+      const o = row[1] || {};
+      out += '\x1ba' + (o.center?'\x01':'\x00') + '\x1bE' + (o.bold?'\x01':'\x00') + '\x1d!' + (isBig(o)?'\x11':'\x00');
+      for (const l of rowLines(row)) out += encodeText(l) + '\n';
+    }
+    out += '\x1d!\x00' + '\n'.repeat(DEV.feed) + (DEV.cut ? '\x1dV\x01' : '');
+  }
+  const data = 'intent:base64,' + btoa(out) + '#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;';
+  if (DEV.printer === 'rawbtws') return wsPrint(data);
+  if (DEV.printer === 'autoprint') return filePrint(out);
+  location.href = data;
+}
+/* Druk przez AutoPrint for RawBT: bon zapisuje się jako plik .prn w folderze Pobrane,
+   AutoPrint go zauważa i wysyła do RawBT bez potwierdzeń. Pliki idą co chwilę, żeby Chrome ich nie blokował. */
+const fileQueue = [];
+let fileBusy = false;
+function filePrint(out){ fileQueue.push(out); if (!fileBusy) fileNext(); }
+function fileNext(){
+  const out = fileQueue.shift(); if (out === undefined) return void (fileBusy = false);
+  fileBusy = true;
+  const bytes = Uint8Array.from(out, c => c.charCodeAt(0) & 0xff);
+  const a = document.createElement('a'), d = new Date(), p = n => String(n).padStart(2,'0');
+  a.href = URL.createObjectURL(new Blob([bytes], {type:'application/octet-stream'}));
+  a.download = `bon-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}-${Math.random().toString(36).slice(2,6)}.prn`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  setTimeout(fileNext, 1200);
+}
+/* Druk bez potwierdzeń: aplikacja „Server for RawBT” na tym samym urządzeniu (port 40213).
+   Wydruki idą po kolei; gdy serwer nie odpowiada, próbujemy zwykłym RawBT. */
+const wsQueue = [];
+let wsBusy = false;
+function wsPrint(data){ wsQueue.push(data); if (!wsBusy) wsNext(); }
+function wsNext(){
+  const data = wsQueue.shift(); if (!data) return void (wsBusy = false);
+  wsBusy = true;
+  let done = false;
+  const end = ok => { if (done) return; done = true; clearTimeout(timer);
+    if (!ok) { toast('Brak połączenia z „Server for RawBT” — drukuję przez zwykły RawBT', true); location.href = data; }
+    setTimeout(wsNext, 400); };
+  let ws;
+  const timer = setTimeout(() => { try { ws?.close(); } catch {} end(false); }, 4000);
+  try { ws = new WebSocket('ws://127.0.0.1:40213/'); } catch { return end(false); }
+  ws.onerror = () => end(false);
+  ws.onopen = () => { try { ws.send(data); setTimeout(() => { try { ws.close(1000); } catch {} end(true); }, 300); } catch { end(false); } };
+}
+
+/* Stacja druku: to urządzenie drukuje bon każdego przyjętego zamówienia, z każdego urządzenia.
+   Wydrukowane pozycje zapamiętujemy, więc po odświeżeniu lub uśpieniu ekranu nic się nie powtórzy ani nie zginie. */
+const PRINTED_KEY = 'filemon_printed';
+function markAllPrinted(){ lsSet(PRINTED_KEY, Object.values(S.bills).flatMap(b => b.items.map(l => l.id))); }
+function stationCheck(bills){
+  if (!DEV.station || SANDBOX) return;
+  const done = lsGet(PRINTED_KEY, null);
+  if (DEV.printer === 'off') return markAllPrinted();
+  if (!done) return markAllPrinted();
+  const seen = new Set(done);
+  for (const b of bills) {
+    const fresh = b.items.filter(l => !seen.has(l.id));
+    if (fresh.length) printTicket({label:b.label, createdAt:Date.now(), takeaway:b.table == null,
+      lines:fresh.map(l => ({pid:l.pid, name:l.name, qty:l.qty, price:l.price, code:codeOf(l.pid), mods:l.mods.map(m => m.n), note:l.note}))});
+  }
+  // trzymamy tylko pozycje z otwartych rachunków
+  lsSet(PRINTED_KEY, bills.flatMap(b => b.items.map(l => l.id)));
+}
+
+function bonRows(k){
+  const o = opt(), rows = [[k.label,{big:true,center:true,bold:true}]];
+  if (k.takeaway) rows.push(['*** NA WYNOS ***',{big:true,center:true,bold:true}]);
+  rows.push([hm(k.createdAt) + (o.bonName && DEV.name ? '  ' + DEV.name : ''),{center:true}], dashes());
+  for (const l of cakesFirst(k.lines)) {
+    rows.push([`${l.qty} x ${l.name}${o.bonCodes && l.code ? ' ['+l.code+']' : ''}`,{big:true,bold:true}]);
+    l.mods.forEach(m => rows.push(['  + '+m,{big:true}]));
+    if (l.note) rows.push(['  ! '+l.note,{big:true}]);
+    if (o.bonPrices && l.price !== undefined) rows.push([cols('', zl(l.price*l.qty), DEV.width)]);
+  }
+  if (o.bonFooter) rows.push(dashes(), [o.bonFooter,{center:true}]);
+  return rows;
+}
+function receiptRows(title, lines, sum, extra, pay){
+  const o = opt(), w = DEV.width, rows = [[o.name,{center:true,bold:true}]];
+  if (o.address) rows.push([o.address,{center:true}]);
+  if (o.nip) rows.push(['NIP: '+o.nip,{center:true}]);
+  if (o.phone) rows.push(['tel. '+o.phone,{center:true}]);
+  if (o.header) rows.push([o.header,{center:true}]);
+  rows.push([title,{center:true}], [new Date().toLocaleString('pl-PL'),{center:true}], dashes());
+  for (const l of cakesFirst(lines)) {
+    rows.push([cols(`${l.qty} x ${l.name}`, zl(l.price*l.qty), w)]);
+    if (o.showMods && l.mods?.length) rows.push(['    '+l.mods.map(m => m.n ?? m).join(', ')]);
+  }
+  const sq = supQty(lines);
+  if (sq) rows.push([cols(`Opłata SUP (${sq} szt.)`, zl(supSum(lines)), w)]);
+  rows.push(dashes());
+  (extra||[]).forEach(([a,b]) => rows.push([cols(a, b, w)]));
+  rows.push([cols('RAZEM', zl(sum), pw(true)),{big:true,bold:true}]);
+  // sposób zapłaty i reszta (przy karcie reszta zawsze 0,00)
+  if (pay) {
+    rows.push([cols('Płatność', METHODS[pay.method]?.[0] || pay.method, w)]);
+    if (pay.method === 'cash') rows.push([cols('Otrzymano', zl(pay.given), w)]);
+    rows.push([cols('Reszta', zl(pay.method === 'cash' ? pay.change : 0), w)]);
+  }
+  rows.push(['Rozliczenie płatności',{center:true}]);
+  if (o.footer) rows.push([o.footer,{center:true}]);
+  return rows;
+}
+const ticketOf = b => ({label:b.label, createdAt:b.createdAt, takeaway:b.table == null,
+  lines:b.items.map(l => ({pid:l.pid, name:l.name, qty:l.qty, price:l.price, code:codeOf(l.pid), mods:l.mods.map(m => m.n), note:l.note}))});
+function printTicket(k){ sendPrint(Array(DEV.copies).fill(bonRows(k))); }
+function printReceipt(title, lines, sum, extra, pay){ sendPrint([receiptRows(title, lines, sum, extra, pay)]); }
+const billExtra = b => [...(b.discount?[['Rabat',b.discount+'%']]:[]), ...(b.paid?[['Zapłacono',zl(b.paid)]]:[])];
+const testRows = () => [['Test drukarki',{big:true,center:true}], ['Zażółć gęślą jaźń ZAŻÓŁĆ',{center:true}], ['1234567890'.repeat(5).slice(0,DEV.width)], ['Drukarka działa!',{center:true}]];
+
+// podgląd na ekranie
+const previewHtml = rows => rows.map(row => { const o = row[1] || {};
+  // bez ogonków pokazujemy dokładnie to, co dostanie drukarka
+  return rowLines(row).map(l => `<div class="${isBig(o)?'pbig':''}" style="${o.center?'text-align:center;':''}${o.bold?'font-weight:700':''}">${esc(DEV.polish === 'cp852' ? l : encodeText(l))||'&nbsp;'}</div>`).join(''); }).join('');
+const sampleReceipt = () => receiptRows('Wynos 12:30', [{name:'Cappuccino', qty:2, price:1300, mods:['Duża']}, {name:'Brownie', qty:1, price:2400, mods:[], sup:opt().sup}], 5000 + (opt().supOn?opt().sup:0), [], {method:'cash', given:6000, change:6000 - 5000 - (opt().supOn?opt().sup:0)});
+const sampleBon = () => bonRows({label:'Wynos 12:30', takeaway:true, createdAt:Date.now(), lines:[{name:'Cappuccino', code:'47', qty:2, price:1300, mods:['Duża','Mleko roślinne'], note:'mało pianki'}]});
+
+/* ───── Ustawienia ───── */
+const PAGES = {
+  cafe:['<span class="ms" aria-hidden="true">storefront</span>','Dane kawiarni','nazwa, adres, NIP — na wydrukach'],
+  print:['<span class="ms" aria-hidden="true">print</span>','Wydruk','drukarka, bony, rachunki, podgląd'],
+  pay:['<span class="ms" aria-hidden="true">credit_card</span>','Płatności i opłaty','opłata SUP, formy płatności, rabaty'],
+  look:['<span class="ms" aria-hidden="true">devices</span>','Wygląd i obsługa','widok, kafelki, zachowanie ekranów'],
+  alerts:['<span class="ms" aria-hidden="true">notifications_active</span>','Dźwięk i ekran','sygnał nowego zamówienia, wygaszanie'],
+  security:['<span class="ms" aria-hidden="true">lock</span>','Blokada i konto','PIN kierownika, wylogowanie']
+};
+const devSel = (k,label,opts) => `<label for="d-${k}">${label}</label><select id="d-${k}" data-dev="${k}">${opts.map(([v,t]) => `<option value="${v}" ${String(DEV[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;
+const devChk = (k,t) => `<label class="check"><input type="checkbox" data-dev="${k}" ${DEV[k]?'checked':''}>${t}</label>`;
+const cfgChk = (k,t) => { const v = k.split('.').reduce((o,p) => o?.[p], opt()); return `<label class="check"><input type="checkbox" data-cfg="${k}" ${v?'checked':''}>${t}</label>`; };
+const cfgText = (k,label,type='text',ph='') => { const v = opt()[k]; const shown = type === 'money' ? (v/100).toFixed(2).replace('.',',') : type === 'list' ? v.join(' ') : v;
+  return `<label for="c-${k}">${label}</label>${type === 'area' ? `<textarea id="c-${k}" data-cfg="${k}" rows="2" placeholder="${ph}">${esc(shown)}</textarea>`
+    : `<input id="c-${k}" data-cfg="${k}" data-type="${type}" inputmode="${type==='money'?'decimal':type==='list'||type==='pin'?'numeric':'text'}" value="${esc(shown)}" placeholder="${ph}">`}`; };
+const box = (title, html) => `<div class="card box">${title?`<h2>${title}</h2>`:''}${html}</div>`;
+const note = t => `<p class="mut" style="margin-top:6px">${t}</p>`;
+const scope = shared => `<p class="scope">${shared?'Wspólne dla wszystkich urządzeń':'Tylko to urządzenie'}</p>`;
+
+const PAGE_HTML = {
+  cafe:() => scope(true) + box('', cfgText('name','Nazwa') + cfgText('address','Adres','text','ulica, miejscowość') + cfgText('nip','NIP') + cfgText('phone','Telefon')),
+  print:() => scope(false) + box('Drukarka', devSel('printer','Sposób drukowania',[['off','Wyłączona'],['autoprint','RawBT bez potwierdzeń (AutoPrint for RawBT)'],['rawbtws','RawBT bez potwierdzeń (Server for RawBT)'],['rawbt','RawBT z potwierdzeniem (Android)'], ...(SANDBOX?[]:[['browser','Drukowanie z przeglądarki']])])
+      + (DEV.printer === 'autoprint' ? note('Każdy wydruk zapisuje się jako plik .prn w folderze Pobrane (Download). W aplikacji „AutoPrint for RawBT” dodaj folder Download do obserwowanych — wtedy wydruk wychodzi sam, bez okienek.') : '')
+      + (DEV.printer === 'rawbtws' ? note('Na tym urządzeniu musi być zainstalowana i uruchomiona aplikacja „Server for RawBT” (Google Play), obok RawBT. Wydruk idzie w tle, bez okienek. Jeśli serwer nie odpowie, wydruk pójdzie przez zwykły RawBT.') : '')
+      + devSel('width','Znaki w wierszu',[[48,'48 (papier 80 mm)'],[32,'32 (papier 58 mm)']])
+      + devSel('polish','Polskie znaki',[['none','Bez ogonków (zawsze działa)'],['cp852','Z ogonkami (CP852) — sprawdź testem']])
+      + (DEV.polish === 'cp852' ? devSel('codepage','Numer strony kodowej drukarki',[[18,'18 (najczęstsza)'],[17,'17'],[8,'8']]) + note('Jeśli na teście są krzaczki, zmień numer lub wróć do „Bez ogonków”.') : '')
+      + devChk('big','Duża czcionka na bonach') + devChk('cut','Odcinaj papier po wydruku')
+      + devSel('feed','Pusty odstęp na końcu',[[2,'mały'],[4,'średni'],[6,'duży']])
+      + (SANDBOX ? '' : '<button class="btn wide" data-a="testPrint" style="margin-top:12px">Wydrukuj stronę testową</button>'))
+    + box('Stacja druku', devChk('station','Drukuj bon każdego przyjętego zamówienia — z każdego urządzenia')
+      + note('Włącz tylko na jednym urządzeniu (np. tablet w barze przy drukarce). Aplikacja musi być na nim otwarta; zamówienia przyjęte, gdy ekran był wygaszony, wydrukują się po jego włączeniu. Najlepiej z „RawBT bez potwierdzeń” i „Nie wygaszaj ekranu: Zawsze”.'))
+    + box('Automatycznie na tym urządzeniu', (DEV.station ? '' : devChk('autoPrint','Drukuj bon po wysłaniu zamówienia z tego urządzenia')) + devSel('copies','Liczba kopii bonu',[[1,'1'],[2,'2'],[3,'3']])
+      + devChk('autoReceipt','Drukuj rachunek po płatności') + devChk('drawer','Otwieraj szufladę przy gotówce') + note('Szuflada musi być podłączona do drukarki; działa tylko przez RawBT.'))
+    + scope(true) + box('Treść bonu', cfgChk('bonCodes','Kody dań') + cfgChk('bonPrices','Ceny') + cfgChk('bonName','Nazwa urządzenia / kelnera') + cfgText('bonFooter','Dopisek na dole bonu'))
+    + box('Treść rachunku', cfgChk('showMods','Pokazuj dodatki') + cfgText('header','Tekst w nagłówku','area','np. godziny otwarcia') + cfgText('footer','Tekst w stopce','area') + note('Dane kawiarni ustawisz w „Dane kawiarni”.'))
+    + box('Podgląd rachunku', `<div class="paper" id="prevR" style="--w:${DEV.width}">${previewHtml(sampleReceipt())}</div>`)
+    + box('Podgląd bonu', `<div class="paper" id="prevB" style="--w:${DEV.width}">${previewHtml(sampleBon())}</div>`),
+  pay:() => scope(true) + box('Opłata SUP (na wynos)', cfgChk('supOn','Doliczaj do zamówień na wynos') + cfgText('sup','Kwota za każdą sztukę (zł)','money') + note('Dla dań bez jednorazowego opakowania wyłącz ją w Menu → danie. Zmiana kwoty dotyczy nowych pozycji.'))
+    + box('Formy płatności', Object.entries(METHODS).map(([k,[n]]) => cfgChk('methods.'+k, n)).join(''))
+    + box('Skróty', cfgText('quick','Przyciski gotówki (zł, oddziel spacją)','list') + cfgText('discounts','Dostępne rabaty (%, oddziel spacją)','list')),
+  look:() => scope(false) + box('Urządzenie', `<label for="d-name">Nazwa urządzenia / kelnera</label><input id="d-name" data-dev="name" value="${esc(DEV.name)}" placeholder="np. Bar, Kasia">`
+      + devSel('mode','Widok',[['auto','Automatyczny (poziomo = kasa, pionowo = kelner)'],['bar','Zawsze kasa w barze'],['waiter','Zawsze kelner']])
+      + devSel('start','Ekran po uruchomieniu',[['orders','Zamówienia'],['floor','Stoły']])
+      + devSel('afterSend','Po wysłaniu zamówienia (widok kelnera)',[['back','Wróć do poprzedniego ekranu'],['stay','Zostań na rachunku']]))
+    + box('Zamówienia', devSel('sort','Kolejność kafelków',[['table','Według numerów stolików'],['time','Od najstarszego']])
+      + devSel('late','Wyróżniaj zamówienia otwarte dłużej niż',[[0,'nie wyróżniaj'],[30,'30 minut'],[60,'1 godzinę'],[90,'1,5 godziny'],[120,'2 godziny']]))
+    + box('Menu przy zamawianiu', devSel('tile','Wielkość przycisków dań',[['s','Małe (więcej na ekranie)'],['m','Średnie'],['l','Duże']]) + devChk('codes','Pokazuj kody dań')),
+  alerts:() => scope(false) + box('Nowe zamówienie z innego urządzenia', devSel('notify','Kiedy powiadamiać',[['bar','Gdy urządzenie jest w widoku kasy'],['always','Zawsze'],['never','Nigdy']])
+      + devChk('beep','Sygnał dźwiękowy') + devChk('vibrate','Wibracja') + '<button class="btn wide" data-a="testSound" style="margin-top:10px">Sprawdź sygnał</button>' + note('Aplikacja musi być otwarta na ekranie.'))
+    + box('Ekran', devSel('awake','Nie wygaszaj ekranu',[['bar','W widoku kasy'],['always','Zawsze'],['never','Nigdy']]) + '<button class="btn wide" data-a="fullscreen" style="margin-top:10px"><span class="ms" aria-hidden="true">fullscreen</span> Pełny ekran (wł./wył.)</button>'),
+  security:() => scope(true) + box('PIN kierownika', cfgText('pin','PIN (4–8 cyfr, puste = bez blokady)','pin')
+      + note('Chroni Menu, Raport, Ustawienia, rabaty, usuwanie pozycji oraz anulowanie i usuwanie zamówień. Po podaniu PIN-u dostęp trwa 5 minut. To blokada przed przypadkowymi zmianami, nie zabezpieczenie danych.')
+      + (opt().pin ? '<button class="btn wide" data-a="lockNow" style="margin-top:10px">Zablokuj teraz</button>' : ''))
+    + scope(false) + box('Konto', SANDBOX || DEMO ? '<button class="btn wide" data-a="resetDemo" style="color:var(--red)">Wyczyść dane demo</button>' : '<button class="btn wide" data-a="logout">Wyloguj to urządzenie</button>')
+};
+
+function settingsView(){
+  const link = (a, v, [i,t,s]) => `<button class="line setlink" data-a="${a}" data-v="${v}"><i>${i}</i><div class="grow"><b>${t}</b><div class="mods">${s}</div></div><span class="ms" aria-hidden="true">chevron_right</span></button>`;
+  if (!S.page) return ['Ustawienia', `<div class="scroll" data-sc="set"><div style="max-width:560px;margin:auto"><div class="card">
+    ${Object.entries(PAGES).map(([v,p]) => link('page', v, p)).join('')}
+    ${link('go','layout',['<span class="ms" aria-hidden="true">table_restaurant</span>','Układ stolików','dodawanie, numery, rozmieszczenie'])}${link('go','menu',['<span class="ms" aria-hidden="true">menu_book</span>','Menu i limity porcji','kategorie, dania, dodatki'])}</div></div></div>`];
+  return [PAGES[S.page][1], `<div class="scroll" data-sc="set-${S.page}"><div style="max-width:560px;margin:auto">${PAGE_HTML[S.page]()}</div></div>`, 'settings'];
+}
+
+// zapis ustawień wspólnych; mały odstęp, żeby nie przerywać dotknięcia następnego przycisku
+function saveCfg(fn){
+  if (!DEMO && !navigator.onLine) { toast('Brak internetu — nic nie zapisano', true); return false; }
+  fn(S.settings);
+  setTimeout(() => db.tx(async t => { const s = await t.get('pos_config/settings') || seedSettings(); fn(s); t.set('pos_config/settings', s); })
+    .catch(e => { console.error(e); toast('Nie zapisano ustawień', true); }), 300);
+  return true;
+}
+function refreshPreview(){
+  if ($('#prevR')) $('#prevR').innerHTML = previewHtml(sampleReceipt());
+  if ($('#prevB')) $('#prevB').innerHTML = previewHtml(sampleBon());
+}
+const isTyping = el => el?.tagName === 'TEXTAREA' || (el?.tagName === 'INPUT' && el.type !== 'checkbox');
+function settingChange(el){
+  const typing = isTyping(el);
+  if (el.dataset.dev) {
+    const k = el.dataset.dev;
+    DEV[k] = el.type === 'checkbox' ? el.checked : typeof DEV_DEFAULT[k] === 'number' ? +el.value : el.value.trim();
+    // po włączeniu stacji druku nie drukujemy zaległych zamówień — tylko nowe
+    if (k === 'station' && DEV.station) markAllPrinted();
+    saveDev(); wake();
+    return typing ? refreshPreview() : render();
+  }
+  const k = el.dataset.cfg, type = el.dataset.type;
+  let v = el.type === 'checkbox' ? el.checked : el.value.trim();
+  if (type === 'money') { if (!/^\d{1,3}([.,]\d{1,2})?$/.test(v)) { toast('Podaj kwotę, np. 0,30', true); return el.value = (opt().sup/100).toFixed(2).replace('.',','); } v = toGr(v); }
+  if (type === 'list') { v = [...new Set((v.match(/\d+/g)||[]).map(Number).filter(n => n > 0 && n <= (k === 'discounts' ? 100 : 1000)))].slice(0, k === 'quick' ? 5 : 8).sort((a,b) => a-b); el.value = v.join(' '); }
+  if (type === 'pin' && v && !/^\d{4,8}$/.test(v)) { toast('PIN to 4–8 cyfr', true); return el.value = opt().pin; }
+  if (k === 'name' && !v) return el.value = opt().name;
+  if (k.startsWith('methods.') && !v && enabledMethods().length < 2) { toast('Zostaw choć jedną formę płatności', true); return el.checked = true; }
+  if (type === 'pin') unlockedUntil = Date.now() + 5*60000;
+  const ok = saveCfg(s => { if (k.startsWith('methods.')) s.methods = {...DEFAULTS.methods, ...s.methods, [k.slice(8)]:v}; else s[k] = v; });
+  if (!ok || !typing) return render();
+  refreshPreview();
+  if (type === 'pin') setTimeout(() => { if (!isTyping(document.activeElement)) render(); }, 400);
+}
+
+/* ───── Blokada kierownika ───── */
+let unlockedUntil = 0;
+function guard(fn){
+  if (!opt().pin || Date.now() < unlockedUntil) return fn();
+  const back = modal; let v = '';
+  openModal({back, view:() => ['PIN kierownika', pane(`<div class="login" style="margin:0 auto"><div class="pin">${'•'.repeat(v.length)||'&nbsp;'}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k => k === '' ? '<span></span>' : `<button class="key" data-a="m" data-m="k" data-k="${k}">${k==='⌫'?'<span class="ms" aria-hidden="true">backspace</span>':k}</button>`).join('')}</div></div>`)],
+    on:{k:el => { const k = el.dataset.k, pin = opt().pin;
+      v = k === '⌫' ? v.slice(0,-1) : v + k;
+      if (v === pin) { unlockedUntil = Date.now() + 5*60000; if (back) openModal(back); else closeModal(); return fn(); }
+      if (v.length >= pin.length) { v = ''; toast('Błędny PIN', true); }
+      drawModal(); }}});
+}
+
+/* ───── Okna ───── */
+let modal = null;
+function openModal(m){ modal = m; drawModal(); }
+function closeModal(){ modal = null; $('#modal').innerHTML = ''; }
+function drawModal(){
+  if (!modal) return;
+  const root = $('#modal'), keep = [...root.querySelectorAll('[data-sc]')].map(e => e.scrollTop);
+  const [title, body, foot] = modal.view();
+  root.className = modal.center ? 'mid' : '';
+  root.innerHTML = `<div class="sheet ${modal.full?'full':''}"><h3><span>${esc(title)}</span><button class="hbtn" data-a="close" aria-label="Zamknij"><span class="ms" aria-hidden="true">close</span></button></h3>${body}${foot?`<div class="foot">${foot}</div>`:''}</div>`;
+  root.querySelectorAll('[data-sc]').forEach((e,i) => e.scrollTop = keep[i]||0);
+}
+const pane = html => `<div class="scroll" data-sc="m">${html}</div>`;
+function ask(title, text, yes, fn, danger){
+  openModal({view:() => [title, pane(`<p>${esc(text)}</p>`), `<div class="row"><button class="btn grow" data-a="close">Nie, wróć</button><button class="btn ${danger?'red':'blue'} grow" data-a="m" data-m="yes">${esc(yes)}</button></div>`],
+    on:{yes:() => { closeModal(); fn(); }}});
+}
+function prompt2(title, label, value, mode, fn){
+  openModal({view:() => [title, pane(`<label for="pv">${esc(label)}</label><input id="pv" inputmode="${mode}" value="${esc(value)}">`), '<button class="btn blue big" data-a="m" data-m="ok">Zapisz</button>'],
+    on:{ok:() => { const v = $('#pv').value.trim(); closeModal(); fn(v); }}});
+}
+
+/* ───── Wybór pozycji z atrybutami ───── */
+function modsFor(p,c){ const seen = new Set(); return [...p.mods, ...c.mods].filter(m => !seen.has(m.n.toLowerCase()) && seen.add(m.n.toLowerCase())); }
+function addToCart(p, mods, qty, note){
+  if (qty > avail(p.id)) return toast('Brak tylu porcji', true);
+  const c = S.carts[S.billId] ||= {label:billLabel(S.billId), table:S.table, lines:[]};
+  const price = p.price + mods.reduce((s,m) => s+m.p, 0);
+  const key = JSON.stringify([p.id, mods.map(m => m.n), note, price]);
+  const same = c.lines.find(l => l.key === key);
+  if (same) same.qty += qty; else c.lines.push({key, pid:p.id, name:p.name, code:p.code||'', price, mods:mods.map(m => ({n:m.n,p:m.p})), note, qty});
+  saveCarts(); render();
+}
+// atrybuty „Tylko 1” (np. rozmiary) — wybór jest obowiązkowy
+const choicesOf = pid => { const f = allProducts().find(x => x.p.id === pid); return f ? modsFor(f.p,f.c).filter(m => m.x) : []; };
+const missingChoice = l => { const ch = choicesOf(l.pid); return ch.length > 0 && !l.mods.some(m => ch.some(x => x.n === m.n)); };
+const choiceTitle = ch => ch.every(m => /^(mał|średni|duż)/i.test(m.n)) ? 'rozmiar' : 'wariant';
+function productSheet(pid){
+  const f = allProducts().find(x => x.p.id === pid); if (!f) return;
+  if (!choicesOf(pid).length) { addToCart(f.p, [], 1, ''); return toast('Dodano: '+f.p.name); }
+  if (avail(pid) < 1) return toast('Brak więcej porcji', true);
+  choiceSheet(f.p, f.c);
+}
+/* każda sztuka z wyborem dodawana jest osobno: najpierw (opcjonalnie) dodatki, stuknięcie w rozmiar dodaje */
+function choiceSheet(p, c){
+  const mods = modsFor(p,c), ch = mods.filter(m => m.x), d = {sel:new Set(), note:'', more:false};
+  openModal({center:true, view:() => [p.name, `<div class="chooser"><b>Wybierz ${choiceTitle(ch)}, aby dodać:</b><div class="choices">${mods.map((m,j) => m.x ? `<button class="btn blue" data-a="m" data-m="add" data-i="${j}">${esc(m.n)}<small>${zl(p.price + m.p + mods.reduce((s,x,k) => s + (d.sel.has(k)?x.p:0), 0))}</small></button>` : '').join('')}</div>
+      ${d.more ? '' : '<button class="btn ghost wide" data-a="m" data-m="more"><span class="ms" aria-hidden="true">tune</span> Dodatki / uwaga</button>'}</div>${d.more ? pane(`${mods.some(m => !m.x) ? `<h2>Dodatki i zmiany (opcjonalnie)</h2><div class="opts">${mods.map((m,j) => m.x ? '' : `<button class="opt ${d.sel.has(j)?'on':''}" data-a="m" data-m="opt" data-i="${j}">${esc(m.n)}${m.p?`<small>+${zl(m.p)}</small>`:''}</button>`).join('')}</div>` : ''}
+      <label for="note">Uwaga dla baru</label><input id="note" value="${esc(d.note)}" placeholder="np. mniej słodkie">`) : ''}`],
+    input:e => { if (e.id === 'note') d.note = e.value; },
+    on:{
+      more:() => { d.more = true; drawModal(); },
+      opt:el => { const j = +el.dataset.i; d.sel.has(j) ? d.sel.delete(j) : d.sel.add(j); drawModal(); },
+      add:el => { const j = +el.dataset.i; closeModal(); addToCart(p, mods.filter((m,k) => k === j || d.sel.has(k)), 1, d.note.trim()); toast(`Dodano: ${p.name} — ${mods[j].n}`); }
+    }});
+}
+// kilka różnych wersji tego samego dania — pytamy, o którą chodzi
+function pickLine(pid, title, fn){
+  const rows = cart().map((l,i) => [l,i]).filter(([l]) => l.pid === pid);
+  if (!rows.length) return;
+  if (rows.length === 1) return fn(rows[0][1]);
+  openModal({view:() => [title, pane(`<div class="card">${rows.map(([l,i]) => `<button class="line" style="width:100%;text-align:left;min-height:64px" data-a="m" data-m="pick" data-i="${i}"><b>${l.qty}×</b><div class="grow"><b>${esc(l.name)}</b><div class="mods">${esc(modText(l)) || 'bez dodatków'}</div></div><span class="ms" aria-hidden="true">chevron_right</span></button>`).join('')}</div>`)],
+    on:{pick:el => { closeModal(); fn(+el.dataset.i); }}});
+}
+/* dotknięcie dodanej (niewysłanej) pozycji: opcje, atrybuty, uwaga, ile sztuk */
+function editLine(i){
+  const l = cart()[i]; if (!l) return;
+  const f = allProducts().find(x => x.p.id === l.pid); if (!f) return toast('Pozycja jest już niedostępna', true);
+  const {p,c} = f, mods = modsFor(p,c);
+  const d = {sel:new Set(mods.map((m,j) => l.mods.some(x => x.n === m.n) ? j : -1).filter(j => j >= 0)), note:l.note||'', n:l.qty};
+  const chosen = () => mods.filter((m,j) => d.sel.has(j));
+  const btn = (m,j) => `<button class="opt ${d.sel.has(j)?'on':''}" data-a="m" data-m="opt" data-i="${j}">${esc(m.n)}${m.p?`<small>+${zl(m.p)}</small>`:''}</button>`;
+  const required = mods.some(m => m.x), ok = () => !required || chosen().some(m => m.x);
+  const group = (title, ex) => { const h = mods.map((m,j) => !!m.x === ex ? btn(m,j) : '').join(''); return h ? `<h2>${title}</h2><div class="opts">${h}</div>` : ''; };
+  openModal({view:() => [p.name, pane(`${group(`Wybierz ${choiceTitle(mods.filter(m => m.x))} (wymagane)`, true)}${group('Dodatki i zmiany (opcjonalnie)', false)}
+      ${l.qty > 1 ? `<h2>Ile sztuk (z ${l.qty}) ma mieć te opcje</h2><div class="step" style="justify-content:center;margin:6px 0"><button data-a="m" data-m="dec"><span class="ms" aria-hidden="true">remove</span></button><b>${d.n}</b><button data-a="m" data-m="inc"><span class="ms" aria-hidden="true">add</span></button></div>` : ''}
+      <label for="note">Uwaga dla baru</label><input id="note" value="${esc(d.note)}" placeholder="np. mniej słodkie">`),
+    `<div class="row"><button class="btn" data-a="close">Anuluj</button><button class="btn blue big grow" data-a="m" data-m="save" ${ok()?'':'disabled'}>Zapisz · ${zl((p.price+chosen().reduce((s,m) => s+m.p, 0))*d.n)}</button></div>`],
+    input:e => { if (e.id === 'note') d.note = e.value; },
+    on:{
+      opt:el => { const j = +el.dataset.i; if (d.sel.has(j)) { if (!mods[j].x) d.sel.delete(j); } else { if (mods[j].x) mods.forEach((m,k) => m.x && d.sel.delete(k)); d.sel.add(j); } drawModal(); },
+      dec:() => { d.n = Math.max(1, d.n-1); drawModal(); },
+      inc:() => { d.n = Math.min(l.qty, d.n+1); drawModal(); },
+      save:() => { closeModal();
+        const lines = cart(), ms = chosen(), note = d.note.trim(), price = p.price + ms.reduce((s,m) => s+m.p, 0);
+        const key = JSON.stringify([p.id, ms.map(m => m.n), note, price]);
+        const idx = lines.indexOf(l); if (idx < 0) return;
+        if (d.n >= l.qty) lines.splice(idx,1); else l.qty -= d.n;
+        const same = lines.find(x => x.key === key);
+        if (same) same.qty += d.n; else lines.splice(Math.min(idx, lines.length), 0, {key, pid:p.id, name:p.name, code:p.code||'', price, mods:ms.map(m => ({n:m.n,p:m.p})), note, qty:d.n});
+        saveCarts(); render(); }
+    }});
+}
+async function sendCart(){
+  const id = S.billId, c = S.carts[id]; if (!c?.lines.length) return true;
+  const bad = c.lines.findIndex(missingChoice);
+  if (bad >= 0) { toast(`${c.lines[bad].name}: wybierz ${choiceTitle(choicesOf(c.lines[bad].pid))}`, true); editLine(bad); return false; }
+  const r = await run(() => opSend(id, c.table ?? null, c.label, c.lines.map(l => ({...l, sup:supOf(l.pid)})), DEV.id));
+  if (!r) return false;
+  c.lines = []; saveCarts(); render(); toast('Wysłane');
+  // na stacji druku bon drukuje się sam po zapisaniu zamówienia w bazie
+  if (DEV.autoPrint && !DEV.station && DEV.printer !== 'off') printTicket(r.ticket);
+  return r.ticket;
+}
+
+/* ───── Płatność ───── */
+function payScreen(billId){
+  const d = {mode:'all', step:'choose', sel:{}, people:S.bills[billId]?.parts || 2, input:'', result:null};
+  const stopCd = () => { clearInterval(d.timer); d.timer = 0; d.cd = null; };
+  const finish = () => { stopCd(); closeModal(); go(S.view === 'bill' ? S.from : S.view); };
+  const startCd = () => { stopCd(); d.cd = 10; d.timer = setInterval(() => {
+    if (!modal || modal.pd !== d || d.step !== 'done') return stopCd();
+    if (--d.cd <= 0) return finish();
+    const bt = document.querySelector('#modal [data-m="finish"]'); if (bt) bt.textContent = 'Gotowe (' + d.cd + ')'; }, 1000); };
+  const amountOf = b => d.mode === 'all' ? balance(b) : d.mode === 'items' ? selAmount(b, d.sel) : shareAmount(b, d.people);
+  const pay = async (method, amount, given) => {
+    const r = await run(() => opPay(billId, {mode:d.mode, sel:{...d.sel}, people:d.people, method, amount, given}));
+    if (!r) { d.step = 'choose'; d.sel = {}; return drawModal(); }
+    d.result = r; d.step = 'done'; if (r.closed) startCd(); drawModal();
+    if (DEV.printer === 'off') return;
+    const drawer = DEV.drawer && method === 'cash';
+    if (DEV.autoReceipt || drawer) sendPrint(DEV.autoReceipt ? [resultRows()] : [], {drawer});
+  };
+  // rachunek po płatności: całość albo tylko część opłacona teraz
+  const resultRows = () => { const {pay:p, bill, lines, closed} = d.result;
+    const extra = [...(bill.discount?[['Rabat',bill.discount+'%']]:[])];
+    if (closed && bill.payments.length === 1) return receiptRows(bill.label, bill.items, total(bill), extra, p);
+    const list = lines.length ? lines : [{qty:1, name:'Udział w rachunku', price:p.amount}];
+    const worth = lines.length ? Math.round(gross({items:list}) * (100-(bill.discount||0)) / 100) + supSum(list) : p.amount;
+    if (worth - p.amount > 1) extra.push(['Wcześniej zapłacono', zl(worth - p.amount)]);
+    return receiptRows(bill.label+(closed?'':' - część'), list, p.amount, extra, p); };
+  const billLines = b => b.items.map(l => `<div class="line ${l.qty>l.paidQty?'pick':''}" ${l.qty>l.paidQty?`data-a="m" data-m="tapLine" data-id="${l.id}" role="button"`:''}><b>${l.qty}×</b><div class="grow">${esc(l.name)}<div class="mods">${esc(modText(l))}${l.paidQty?` · opłacone ${l.paidQty}`:''}</div></div><span class="sum">${zl(l.price*l.qty)}</span></div>`).join('') + supRow(b.items);
+  openModal({full:true, pd:d, view:() => {
+    if (d.step === 'done') {
+      const {pay:p, closed, bill} = d.result;
+      return ['Zapłacono', pane(`<div class="due">${p.method==='cash'?`<span class="mut">Wydaj resztę</span><div class="huge">${zl(p.change)}</div><p>Otrzymano ${zl(p.given)} · należność ${zl(p.amount)}</p>`:`<div class="huge">${zl(p.amount)}</div><p>Zapłacone: ${METHODS[p.method][0]}</p>`}
+        <h2 style="margin-top:20px">${closed?'Rachunek zamknięty':'Pozostało do zapłaty: '+zl(balance(bill))}</h2></div>`),
+        `${DEV.printer!=='off'?'<button class="btn big wide" data-a="m" data-m="print" style="min-height:72px"><span class="ms" aria-hidden="true">print</span> Drukuj rachunek</button>':''}<button class="btn green big wide" data-a="m" data-m="${closed?'finish':'next'}">${closed?'Gotowe'+(d.cd?' ('+d.cd+')':''):'Dalej — kolejna płatność'}</button>`];
+    }
+    const b = S.bills[billId];
+    if (!b) return ['Płatność', pane('<div class="empty">Ten rachunek został już rozliczony.</div>')];
+    const left = unpaidAll(b);
+    for (const id in d.sel) d.sel[id] = Math.min(d.sel[id], left[id]||0);
+    const amt = amountOf(b);
+    if (d.step === 'cash') {
+      const given = toGr(d.input), has = d.input !== '', diff = given - amt;
+      return ['Gotówka', `<div class="paywrap"><div><div class="card due"><span class="mut">Do zapłaty</span><strong>${zl(amt)}</strong></div>
+        <div class="cashbox" style="margin-top:10px"><div>Otrzymano<strong>${has?esc(d.input)+' zł':'—'}</strong></div><div class="${!has?'':diff<0?'short':'change'}">${has&&diff<0?'Brakuje':'Reszta'}<strong>${has?zl(Math.abs(diff)):'—'}</strong></div></div></div>
+        <div><div class="quick" style="margin-top:0"><button data-a="m" data-m="q" data-v="${amt}">Odliczona</button>${opt().quick.map(v => `<button data-a="m" data-m="q" data-v="${v*100}">${v}</button>`).join('')}</div>
+        <div class="keys">${['1','2','3','4','5','6','7','8','9',',','0','⌫'].map(k => `<button class="key" data-a="m" data-m="k" data-k="${k}">${k==='⌫'?'<span class="ms" aria-hidden="true">backspace</span>':k}</button>`).join('')}</div></div></div>`,
+        `<div class="row"><button class="btn" data-a="m" data-m="back"><span class="ms" aria-hidden="true">arrow_back</span> Wróć</button><button class="btn green big grow" data-a="m" data-m="cashOk" ${has&&diff>=0?'':'disabled'}>Przyjmij gotówkę</button></div>`];
+    }
+    if (d.step === 'other') { const [mn] = METHODS[d.method];
+      return ['Płatność: '+mn, pane(`<div class="due"><p class="mut">${d.method === 'voucher' ? 'Przyjmij voucher na kwotę' : 'Wpisz na terminalu'}</p><div class="huge" style="color:var(--blue-d)">${zl(amt)}</div><p style="margin-top:16px">${d.method === 'voucher' ? 'Zatwierdź po odebraniu vouchera.' : 'Zatwierdź dopiero po przyjęciu transakcji przez terminal.'}</p></div>`),
+      '<div class="row"><button class="btn" data-a="m" data-m="back"><span class="ms" aria-hidden="true">arrow_back</span> Wróć</button><button class="btn green big grow" data-a="m" data-m="otherOk"><span class="ms" aria-hidden="true">check</span> Płatność przyjęta</button></div>']; }
+    const tabs = `<div class="seg card">${[['all','Całość'],['items','Wybrane pozycje'],['equal','Po równo']].map(([m,t]) => `<button data-a="m" data-m="mode" data-v="${m}" class="${d.mode===m?'on':''}">${t}</button>`).join('')}</div>`;
+    let detail = '';
+    const hint = t => `<p class="mut" style="margin:10px 0 6px">${t}</p>`;
+    if (d.mode === 'all') detail = hint('Dotknij pozycji, aby zapłacić tylko za wybrane.') + `<div class="card">${billLines(b)}</div>`;
+    if (d.mode === 'items') detail = hint('Dotknij pozycji, za którą płaci gość. Kolejne dotknięcie dodaje sztukę lub odznacza.') + `<div class="card">${b.items.filter(l => left[l.id]).map(l => { const n = d.sel[l.id]||0; return `<div class="line pick ${n?'on':''}" role="button" aria-pressed="${!!n}" data-a="m" data-m="tapLine" data-id="${l.id}"><span class="ms mark" aria-hidden="true">${n?'check_circle':'radio_button_unchecked'}</span><div class="grow"><b>${esc(l.name)}</b><div class="mods">${esc(modText(l))}${modText(l)?' · ':''}${zl(l.price)}</div></div>
+        ${left[l.id] > 1 ? `<div class="step"><button data-a="m" data-m="minus" data-id="${l.id}" aria-label="Mniej"><span class="ms" aria-hidden="true">remove</span></button><b>${n}/${left[l.id]}</b><button data-a="m" data-m="plus" data-id="${l.id}" aria-label="Więcej"><span class="ms" aria-hidden="true">add</span></button></div>` : ''}</div>`; }).join('')}</div>`;
+    if (d.mode === 'equal') detail = `<div class="card due" style="margin-top:10px"><p>Na ile części podzielić pozostałą kwotę?</p><div class="step" style="justify-content:center;margin:12px 0;font-size:28px"><button data-a="m" data-m="less"><span class="ms" aria-hidden="true">remove</span></button><b style="min-width:60px">${d.people}</b><button data-a="m" data-m="more"><span class="ms" aria-hidden="true">add</span></button></div><p class="mut">Pozostało ${zl(balance(b))} · teraz płaci 1 osoba: ${zl(amt)}</p></div>`;
+    return [b.label+' — płatność', `<div class="paywrap" data-sc="pay"><div data-sc="payl">${tabs}${detail}</div>
+      <div data-sc="payr" style="flex:none${isBar()?';flex:1':''}"><div class="card due"><span class="mut">${d.mode==='all'?'Do zapłaty':'Płatność teraz'}</span><strong>${zl(amt)}</strong>
+        ${b.discount||b.paid?`<span class="mut">${b.discount?`rabat ${b.discount}% `:''}${b.paid?`· zapłacono ${zl(b.paid)}`:''}</span>`:''}</div>
+      <div class="methods">${d.mode==='all'&&!balance(b) ? '<button class="btn green" data-a="m" data-m="free"><span class="ms" aria-hidden="true">check</span><span>Zamknij rachunek (0 zł)</span></button>'
+        : enabledMethods().map(k => `<button class="btn ${k==='cash'?'green':'blue'}" data-a="m" data-m="method" data-v="${k}" ${amt>0?'':'disabled'}>${METHODS[k][1]}<span>${METHODS[k][0]}</span></button>`).join('')}</div>
+      ${DEV.printer!=='off'?'<button class="btn big wide" data-a="m" data-m="pre" style="margin-top:10px;min-height:72px"><span class="ms" aria-hidden="true">print</span> Drukuj rachunek</button>':''}
+      <button class="btn wide" data-a="m" data-m="disc" style="margin-top:10px" ${b.payments.length?'disabled':''}>% Rabat</button></div></div>`];
+  }, on:{
+    mode:el => { d.mode = el.dataset.v; d.sel = {}; drawModal(); },
+    tapLine:el => { const id = el.dataset.id, max = unpaidAll(S.bills[billId])[id]; if (d.mode !== 'items') { d.mode = 'items'; d.sel = {}; } d.sel[id] = (d.sel[id]||0) >= max ? 0 : (d.sel[id]||0)+1; drawModal(); },
+    plus:el => { const id = el.dataset.id, max = unpaidAll(S.bills[billId])[id]; d.sel[id] = Math.min(max, (d.sel[id]||0)+1); drawModal(); },
+    minus:el => { const id = el.dataset.id; d.sel[id] = Math.max(0, (d.sel[id]||0)-1); drawModal(); },
+    less:() => { d.people = Math.max(1, d.people-1); drawModal(); },
+    more:() => { d.people = Math.min(30, d.people+1); drawModal(); },
+    method:el => { d.method = el.dataset.v; d.step = d.method === 'cash' ? 'cash' : 'other'; d.input = ''; d.fresh = false; drawModal(); },
+    free:() => pay('cash', 0, 0),
+    back:() => { d.step = 'choose'; drawModal(); },
+    q:el => { d.input = (el.dataset.v/100).toFixed(2).replace('.',',').replace(',00',''); d.fresh = true; drawModal(); },
+    k:el => { const k = el.dataset.k;
+      if (d.fresh && k !== '⌫') d.input = '';
+      d.fresh = false;
+      if (k === '⌫') d.input = d.input.slice(0,-1);
+      else if (k === ',') { if (!d.input.includes(',')) d.input = (d.input||'0') + ','; }
+      else if (d.input === '0') d.input = k;
+      else if (!/,\d\d$/.test(d.input) && d.input.replace(/,.*/,'').length + (d.input.includes(',')?0:1) <= 5) d.input += k;
+      drawModal(); },
+    cashOk:() => pay('cash', amountOf(S.bills[billId]), toGr(d.input)),
+    otherOk:() => { const a = amountOf(S.bills[billId]); pay(d.method, a, a); },
+    next:() => { stopCd(); d.step = 'choose'; d.sel = {}; d.input = ''; if (d.mode === 'equal') d.people = Math.max(1, d.people-1); drawModal(); },
+    finish,
+    print:() => sendPrint([resultRows()]),
+    pre:() => { const b = S.bills[billId]; printReceipt(b.label, b.items, balance(b), billExtra(b)); },
+    disc:() => guard(() => { const back = modal; openModal({view:() => ['Rabat na cały rachunek', pane(`<div class="opts">${[0,...opt().discounts].map(v => `<button class="opt ${S.bills[billId]?.discount===v?'on':''}" data-a="m" data-m="set" data-v="${v}">${v?v+'%':'Bez rabatu'}</button>`).join('')}</div>`)],
+      back, on:{set:async el => { await run(() => opDiscount(billId, +el.dataset.v)); d.sel = {}; openModal(back); }}}); })
+  }});
+}
+async function startPay(){
+  const id = S.billId;
+  let sent;
+  if (cart().length && !(sent = await sendCart())) return;
+  // po wysłaniu czekamy, aż nowe pozycje pojawią się w podglądzie rachunku
+  const ready = () => S.bills[id] && (!sent || S.bills[id].items.some(l => sent.lines.some(x => x.id === l.id)));
+  for (let i = 0; i < 80 && !ready(); i++) await new Promise(r => setTimeout(r, 50));
+  const b = S.bills[id]; if (!b) return;
+  payScreen(id);
+}
+
+/* ───── Edycja menu ───── */
+const menuTx = fn => run(() => db.tx(async t => {
+  const m = await t.get('pos_config/menu'), s = await t.get('pos_config/stock') || {};
+  fn(m, s); t.set('pos_config/menu', m); t.set('pos_config/stock', s); return true; }));
+const move = (arr, i, dir) => { const j = i+dir; if (i >= 0 && j >= 0 && j < arr.length) [arr[i],arr[j]] = [arr[j],arr[i]]; };
+const draftMods = mods => mods.map(m => ({n:m.n, p:m.p?String(m.p/100).replace('.',','):'', x:m.x}));
+const cleanMods = mods => mods.filter(m => m.n.trim()).map(m => ({n:m.n.trim(), p:toGr(m.p), x:!!m.x}));
+const modEditor = mods => `${mods.length?'<div class="modrow mut"><span>Nazwa</span><span>Dopłata</span><span style="font-size:11px">Tylko 1</span><span></span></div>':''}${mods.map((m,i) => `<div class="modrow"><input data-mod="${i}" data-f="n" value="${esc(m.n)}" placeholder="np. Duża" aria-label="Nazwa atrybutu"><input data-mod="${i}" data-f="p" value="${esc(m.p)}" inputmode="decimal" placeholder="0" aria-label="Dopłata"><input type="checkbox" data-mod="${i}" data-f="x" ${m.x?'checked':''} aria-label="Tylko jeden z oznaczonych"><button class="btn" style="min-height:40px;padding:0;color:var(--red)" data-a="m" data-m="delMod" data-i="${i}"><span class="ms" aria-hidden="true">close</span></button></div>`).join('')}
+  <button class="btn ghost wide" data-a="m" data-m="addMod"><span class="ms" aria-hidden="true">add</span> Dodaj atrybut</button>
+  <p class="mut" style="margin-top:6px">„Tylko 1” — np. rozmiary: przy zamawianiu trzeba wybrać dokładnie jeden z zaznaczonych.</p>`;
+const modActions = d => ({addMod:() => { d.mods.push({n:'',p:'',x:false}); drawModal(); }, delMod:el => { d.mods.splice(+el.dataset.i,1); drawModal(); }});
+const draftInput = d => el => { if (el.dataset.mod !== undefined) d.mods[+el.dataset.mod][el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+  else if (el.dataset.d) d[el.dataset.d] = el.type === 'checkbox' ? el.checked : el.value; };
+const editFoot = isNew => `${isNew?'':'<div class="row"><button class="btn grow" data-a="m" data-m="up"><span class="ms" aria-hidden="true">arrow_upward</span> Wyżej</button><button class="btn grow" data-a="m" data-m="down"><span class="ms" aria-hidden="true">arrow_downward</span> Niżej</button><button class="btn" style="color:var(--red)" data-a="m" data-m="del">Usuń</button></div>'}<button class="btn blue big" data-a="m" data-m="save">Zapisz</button>`;
+
+function editCat(id){
+  const c = S.menu.cats.find(c => c.id === id), d = {name:c?.name||'', mods:draftMods(c?.mods||[])};
+  const shift = dir => menuTx(m => move(m.cats, m.cats.findIndex(x => x.id === id), dir)).then(r => r && toast('Przesunięto'));
+  openModal({full:false, view:() => [c?'Edycja kategorii':'Nowa kategoria', pane(`<label for="cn">Nazwa kategorii</label><input id="cn" data-d="name" value="${esc(d.name)}" placeholder="np. Desery">
+    <label>Atrybuty dla wszystkich dań z tej kategorii</label>${modEditor(d.mods)}`), editFoot(!c)],
+    input:draftInput(d), on:{...modActions(d), up:() => shift(-1), down:() => shift(1),
+      del:() => ask('Usunąć kategorię?', `„${c.name}” i wszystkie dania w niej (${c.items.length}) znikną z menu.`, 'Usuń', () => menuTx((m,s) => { const k = m.cats.find(x => x.id === id); k?.items.forEach(p => delete s[p.id]); m.cats = m.cats.filter(x => x.id !== id); }), true),
+      save:async () => { if (!d.name.trim()) return toast('Podaj nazwę kategorii', true);
+        const nid = id || uid();
+        if (await menuTx(m => { let k = m.cats.find(x => x.id === nid); if (!k) m.cats.push(k = {id:nid, items:[]}); k.name = d.name.trim(); k.mods = cleanMods(d.mods); })) { S.cat = nid; closeModal(); toast('Zapisano'); } }
+    }});
+}
+function editProd(pid, catId){
+  const f = allProducts().find(x => x.p.id === pid), p = f?.p;
+  const orig = pid in S.stock ? String(S.stock[pid]) : '';
+  const d = {name:p?.name||'', price:p?String(p.price/100).replace('.',','):'', code:p?.code||'', cat:f?.c.id||catId, mods:draftMods(p?.mods||[]), lim:orig!=='', left:orig, sup:!p?.noSup};
+  const shift = dir => menuTx(m => { const k = m.cats.find(c => c.items.some(x => x.id === pid)); if (k) move(k.items, k.items.findIndex(x => x.id === pid), dir); }).then(r => r && toast('Przesunięto'));
+  openModal({view:() => [p?'Edycja dania':'Nowe danie', pane(`<label for="pn">Nazwa</label><input id="pn" data-d="name" value="${esc(d.name)}">
+    <div class="row"><div class="grow"><label for="pp">Cena (zł)</label><input id="pp" data-d="price" inputmode="decimal" value="${esc(d.price)}"></div><div class="grow"><label for="pc">Kod (opcjonalnie)</label><input id="pc" data-d="code" inputmode="numeric" value="${esc(d.code)}"></div></div>
+    <label for="pk">Kategoria</label><select id="pk" data-d="cat">${S.menu.cats.map(c => `<option value="${c.id}" ${c.id===d.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
+    <label class="check"><input type="checkbox" data-d="sup" ${d.sup?'checked':''}> Doliczaj opłatę SUP na wynos</label>
+    <label class="check"><input type="checkbox" data-d="lim" data-redraw ${d.lim?'checked':''}> Limit porcji (np. ciasto)</label>
+    ${d.lim?`<label for="pl">Ile porcji zostało do sprzedania</label><input id="pl" data-d="left" inputmode="numeric" value="${esc(d.left)}" placeholder="np. 12"><p class="mut" style="margin-top:4px">Po sprzedaniu ostatniej porcji pozycja zniknie z zamawiania.</p>`:''}
+    <label>Atrybuty opcjonalne tego dania</label>${modEditor(d.mods)}`), editFoot(!p)],
+    input:draftInput(d), on:{...modActions(d), up:() => shift(-1), down:() => shift(1),
+      del:() => ask('Usunąć danie?', `„${p.name}” zniknie z menu.`, 'Usuń', () => menuTx((m,s) => { m.cats.forEach(c => c.items = c.items.filter(x => x.id !== pid)); delete s[pid]; }), true),
+      save:async () => {
+        if (!d.name.trim() || !/^\d+([.,]\d{1,2})?$/.test(d.price.trim())) return toast('Podaj nazwę i poprawną cenę', true);
+        if (d.lim && !/^\d+$/.test(d.left.trim())) return toast('Podaj liczbę porcji', true);
+        const nid = pid || uid();
+        if (await menuTx((m,s) => {
+          const item = {id:nid, name:d.name.trim(), price:toGr(d.price), code:d.code.trim(), mods:cleanMods(d.mods), noSup:!d.sup};
+          const old = m.cats.find(c => c.items.some(x => x.id === nid)), target = m.cats.find(c => c.id === d.cat) || m.cats[0];
+          if (old === target) old.items[old.items.findIndex(x => x.id === nid)] = item;
+          else { if (old) old.items = old.items.filter(x => x.id !== nid); target.items.push(item); }
+          // liczbę porcji nadpisujemy tylko, gdy ją zmieniono — nie kasujemy sprzedaży z innych urządzeń
+          if (!d.lim) delete s[nid]; else if (d.left.trim() !== orig || !(nid in s)) s[nid] = +d.left;
+        })) { closeModal(); toast('Zapisano'); }
+      }
+    }});
+}
+
+/* ───── Raport ───── */
+let reportSubs = [];
+function watchReport(){
+  reportSubs.forEach(u => u()); S.pays = []; S.sales = [];
+  S.shown = 50;
+  const [from, to] = reportRange(), where = from === to ? ['day', from] : ['day', from, to];
+  reportSubs = [db.watchCol('pos_payments', v => { S.pays = v; if (S.view === 'report') render(); }, where),
+    db.watchCol('pos_sales', v => { S.sales = v; if (S.view === 'report') render(); }, where)];
+}
+function payInfo(id){
+  const p = S.pays.find(x => x.id === id); if (!p) return;
+  const name = m => METHODS[m][0];
+  openModal({view:() => [`${p.label} · ${hm(p.at)}`, pane(`<div class="card">${p.lines.map(l => `<div class="line"><b>${l.qty}×</b><div class="grow">${esc(l.name)}<div class="mods">${l.mods.map(esc).join(', ')}</div></div><span class="sum">${zl(l.price*l.qty)}</span></div>`).join('')+supRow(p.lines)||'<div class="empty">Udział w rachunku (podział po równo)</div>'}</div>
+    <div class="due"><strong>${zl(p.amount)}</strong>${name(p.method)}${p.method==='cash'?` · otrzymano ${zl(p.given)}, reszta ${zl(p.change)}`:''}${p.discount?` · rabat ${p.discount}%`:''}${p.sup?` · SUP ${zl(p.sup)}`:''}</div>
+    <label>Popraw formę płatności</label><div class="opts">${enabledMethods().filter(m => m !== p.method).map(m => `<button class="opt" data-a="m" data-m="swap" data-v="${m}">${name(m)}</button>`).join('')}</div>
+    <button class="btn wide" data-a="m" data-m="del" style="margin-top:18px;color:var(--red)"><span class="ms" aria-hidden="true">delete</span> Usuń całe zamówienie z raportu</button>`),
+    DEV.printer!=='off'?'<button class="btn wide" data-a="m" data-m="print"><span class="ms" aria-hidden="true">print</span> Drukuj</button>':''],
+    on:{ del:() => { closeModal(); deleteOrder(p.billUid); },
+      swap:el => { const other = el.dataset.v; ask('Zmienić formę płatności?', `${zl(p.amount)}: ${name(p.method)} → ${name(other)}`, 'Zmień', () => run(() => db.tx(async t => {
+        const x = await t.get('pos_payments/'+id); if (!x) return;
+        t.set('pos_payments/'+id, {...x, method:other, given:x.amount, change:0, corrected:Date.now()}); }))); },
+      print:() => printReceipt(p.label, p.lines.length?p.lines:[{qty:1,name:'Udział w rachunku',price:p.amount}], p.amount, [], p) }});
+}
+function csv(){
+  const q = v => `"${String(v).replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")}"`, num = g => ((g||0)/100).toFixed(2).replace('.',',');
+  const rows = [['Data','Godzina','Rachunek','Forma','Kwota','w tym SUP','Rabat %','Pozycje'], ...[...S.pays].sort((a,b) => a.at-b.at).map(p => [p.day, hm(p.at), p.label, METHODS[p.method][0], num(p.amount), num(p.sup), p.discount, p.lines.map(l => `${l.qty}x ${l.name}`).join(', ')])];
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff'+rows.map(r => r.map(q).join(';')).join('\r\n')], {type:'text/csv'}));
+  a.download = `raport-${fileSpan()}.csv`; document.body.append(a); a.click(); a.remove();
+}
+
+/* ───── Zdarzenia ───── */
+function go(v){
+  const open = () => { S.view = v; if (v === 'settings') S.page = null; if (v === 'report') watchReport(); if (v === 'layout') S.editT = null; render(); };
+  return ['menu','report','settings','layout'].includes(v) ? guard(open) : open();
+}
+function openBill(id, n){
+  if (S.view !== 'bill') S.from = S.view;
+  S.billId = id; S.table = n ?? S.bills[id]?.table ?? S.carts[id]?.table ?? null;
+  if (!S.bills[id]) { const c = S.carts[id] ||= {label:n != null ? 'Stolik '+n : 'Na wynos', table:S.table, lines:[]}; saveCarts(); }
+  S.tab = S.bills[id] ? 'lines' : 'menu'; S.view = 'bill'; render();
+}
+function billMore(){
+  const id = S.billId, b = S.bills[id]; if (!b) return;
+  // po przeniesieniu zabieramy też niewysłane pozycje
+  const moved = (to, label, table) => {
+    if (S.carts[id]) { S.carts[to] = {...S.carts[id], label, table}; delete S.carts[id]; saveCarts(); }
+    closeModal(); if (S.view === 'bill') openBill(to, table); else render(); toast('Przeniesiono'); };
+  openModal({view:() => [b.label, pane(`<button class="btn wide" data-a="m" data-m="move"><span class="ms" aria-hidden="true">swap_horiz</span> Przenieś na inny stolik</button>
+    ${b.table!=null?'<button class="btn wide" data-a="m" data-m="toOut" style="margin-top:10px"><span class="ms" aria-hidden="true">takeout_dining</span> Zmień na wynos</button>':''}
+    ${DEV.printer!=='off'?'<button class="btn wide" data-a="m" data-m="bon" style="margin-top:10px"><span class="ms" aria-hidden="true">print</span> Drukuj bon (zamówienie)</button><button class="btn wide" data-a="m" data-m="print" style="margin-top:10px"><span class="ms" aria-hidden="true">print</span> Drukuj rachunek</button>':''}
+    <button class="btn wide" data-a="m" data-m="cancel" style="margin-top:10px;color:var(--red)"><span class="ms" aria-hidden="true">delete</span> Anuluj całe zamówienie</button>`)],
+    on:{
+      toOut:() => ask('Zmienić na wynos?', opt().supOn ? `Doliczymy opłatę SUP ${zl(opt().sup)} za każdą sztukę.` : 'Zamówienie będzie oznaczone jako wynos.', 'Na wynos', async () => {
+        const to = 'w'+uid(), label = 'Wynos '+hm(Date.now()), fees = Object.fromEntries(b.items.map(l => [l.pid, supOf(l.pid)]));
+        if (await run(async () => { await opMove(id, to, null, label, fees); return true; })) moved(to, label, null); }),
+      move:() => { const free = S.settings.tables.filter(t => !S.bills[tableIdOf(t.n)] && !cartQty(tableIdOf(t.n)));
+        openModal({view:() => ['Przenieś na…', pane(free.length?`<div class="opts">${free.map(t => `<button class="opt" data-a="m" data-m="to" data-n="${esc(t.n)}">Stolik ${esc(t.n)}</button>`).join('')}</div>`:'<div class="empty">Brak wolnych stolików</div>')],
+          on:{to:async el => { const n = el.dataset.n, to = tableIdOf(n), label = 'Stolik '+n;
+            if (await run(async () => { await opMove(id, to, n, label); return true; })) moved(to, label, n); }}}); },
+      bon:() => { closeModal(); printTicket(ticketOf(b)); },
+      print:() => { closeModal(); printReceipt(b.label, b.items, balance(b), billExtra(b)); },
+      cancel:() => cancelOrder(id)
+    }});
+}
+
+const A = {
+  go:el => go(el.dataset.v),
+  back:el => go(el.dataset.v),
+  open:el => openBill(el.dataset.id, el.dataset.n),
+  takeaway:() => { const id = 'w'+uid(); S.carts[id] = {label:'Wynos '+hm(Date.now()), table:null, lines:[]}; openBill(id); },
+  cat:el => { S.cat = el.dataset.id; render(); },
+  tab:el => { S.tab = el.dataset.v; render(); },
+  // danie bez wyboru: po dodaniu ilość zmienia się przyciskami + i −; z wyborem (rozmiar) każde dotknięcie pyta od nowa
+  prod:el => { if (inCart(el.dataset.id) > 0 && !choicesOf(el.dataset.id).length) return; productSheet(el.dataset.id); },
+  editLine:el => editLine(+el.dataset.i),
+  cartInc:el => { const l = cart()[+el.dataset.i]; if (avail(l.pid) < 1) return toast('Brak więcej porcji', true); l.qty++; saveCarts(); render(); },
+  prodInc:el => { const id = el.dataset.id; if (choicesOf(id).length) return productSheet(id); const c = cart(), i = lastLine(id); if (i < 0) return; if (avail(id) < 1) return toast('Brak więcej porcji', true); c[i].qty++; saveCarts(); render(); },
+  prodDec:el => pickLine(el.dataset.id, 'Którą usunąć?', i => { const c = cart(); if (--c[i].qty < 1) c.splice(i,1); saveCarts(); render(); }),
+  prodMore:el => pickLine(el.dataset.id, 'Której dodać opcje?', editLine),
+  cartDec:el => { const c = cart(), i = +el.dataset.i; if (--c[i].qty < 1) c.splice(i,1); saveCarts(); render(); },
+  send:async () => { if (!await sendCart()) return; if (!isBar() && DEV.afterSend === 'back') go(S.from); else if (!isBar()) { S.tab = 'lines'; render(); } },
+  cardPay:el => { S.billId = el.dataset.id; S.table = S.bills[S.billId]?.table ?? null; startPay(); },
+  cardMore:el => { S.billId = el.dataset.id; billMore(); },
+  newOrder:() => openModal({view:() => ['Nowe zamówienie', pane(`<div class="opts">${[...S.settings.tables].sort((a,b) => a.n.localeCompare(b.n,'pl',{numeric:true})).map(t => { const id = tableIdOf(t.n), used = S.bills[id] || cartQty(id);
+      return `<button class="opt ${used?'used':''}" data-a="m" data-m="table" data-n="${esc(t.n)}">Stolik ${esc(t.n)}<small>${used?'zajęty':'wolny'}</small></button>`; }).join('')}</div>`), `<button class="btn blue big" data-a="m" data-m="out">Na wynos${opt().supOn?` (+ SUP ${zl(opt().sup)}/szt.)`:''}</button>`],
+    on:{ table:el => { const n = el.dataset.n; closeModal(); openBill(tableIdOf(n), n); S.tab = 'menu'; render(); },
+      out:() => { closeModal(); A.takeaway(); } }}),
+  pay:() => startPay(),
+  remove:el => { const l = S.bills[S.billId]?.items.find(x => x.id === el.dataset.id), id = S.billId; if (!l) return;
+    guard(() => ask('Usunąć pozycję?', `1 × ${l.name} zniknie z rachunku.`, 'Usuń 1 szt.', () => run(() => opRemoveOne(id, l.id)), true)); },
+  billMore,
+  cancelOrder:() => cancelOrder(S.billId),
+  delOrder:el => deleteOrder(el.dataset.uid),
+  orderInfo:el => orderInfo(el.dataset.uid),
+  moreOrders:() => { S.shown += 50; render(); },
+  editCat:el => editCat(el.dataset.id),
+  editProd:el => editProd(el.dataset.id, el.dataset.cat),
+  refill:el => { const id = el.dataset.id, p = allProducts().find(x => x.p.id === id).p;
+    prompt2(p.name, 'Ile porcji jest teraz dostępnych?', String(S.stock[id]), 'numeric', v => { if (!/^\d+$/.test(v)) return toast('Podaj liczbę', true); menuTx((m,s) => { s[id] = +v; }); }); },
+  payInfo:el => payInfo(el.dataset.id),
+  csv,
+  printDay:() => {
+    const w = DEV.width, st = orderStats(), rows = [[opt().name,{center:true,bold:true}], ['Podsumowanie',{center:true}], [periodText().replace('–','-'),{center:true}], dashes(),
+      ['WSZYSTKIE ZAMÓWIENIA',{bold:true}],
+      [cols(`Zamknięte (${st.closed})`, zl(st.closedVal), w)], ...(st.now ? [[cols(`Otwarte teraz (${st.open})`, zl(st.openVal), w)], [cols('  w tym do zapłaty', zl(st.unpaid), w)]] : []),
+      ...(st.discounts ? [[cols('Udzielone rabaty', zl(st.discounts), w)]] : []),
+      [cols('Wartość zamówień', zl(st.all), w),{bold:true}], dashes(),
+      ['PRZYJĘTE PŁATNOŚCI',{bold:true}],
+      ...reportMethods().map(m => [cols(METHODS[m][0], zl(methodSum(S.pays,m)), w)]),
+      [cols('w tym opłata SUP', zl(S.pays.reduce((s,p) => s+(p.sup||0), 0)), w)], dashes(),
+      [cols('RAZEM', zl(methodSum(S.pays)), pw(true)),{big:true,bold:true}], dashes(),
+      ['ZAMÓWIONE POZYCJE',{bold:true}],
+      ...Object.entries(st.items).sort((a,b) => b[1]-a[1]).map(([n,q]) => [cols(n, q+' szt.', w)]),
+      dashes(), ['To nie jest raport fiskalny',{center:true}]];
+    sendPrint([rows]);
+  },
+  testPrint:() => sendPrint([testRows()]),
+  testSound:() => { beep(); toast('Nowe zamówienie', false, 'notifications'); },
+  fullscreen:() => { const f = document.fullscreenElement ? document.exitFullscreen?.() : document.documentElement.requestFullscreen?.(); if (!f) return toast('Ta przeglądarka nie obsługuje pełnego ekranu', true); f.catch(() => toast('Nie udało się włączyć pełnego ekranu', true)); },
+  page:el => { S.page = el.dataset.v; render(); },
+  lockNow:() => { unlockedUntil = 0; go('orders'); toast('Zablokowano', false, 'lock'); },
+  showDay:el => { S.day = el.dataset.v; S.period = 'day'; watchReport(); render(); },
+  addTable:() => { let n = 1; while (S.settings.tables.some(t => t.n === String(n))) n++; saveSettings(s => {
+      const W = 15.7, spots = [];
+      for (let y = 2; y <= 82; y += 4) for (let x = 2; x <= 82; x += 4) spots.push([x,y]);
+      const [x,y] = spots.find(([x,y]) => s.tables.every(t => x+W < t.x || t.x+t.w < x || y+W < t.y || t.y+t.h < y)) || [42,42];
+      s.tables.push({n:String(n), x, y, w:W, h:W}); }); },
+  renameTable:() => { const old = S.settings.tables[S.editT].n; if (S.bills[tableIdOf(old)] || cartQty(tableIdOf(old))) return toast('Najpierw rozlicz ten stolik', true);
+    prompt2('Numer stolika', 'Numer lub krótka nazwa', old, 'text', v => { v = v.slice(0,6); if (!v || v.includes('/') || S.settings.tables.some(t => t.n === v)) return toast('Taki numer już jest lub jest niepoprawny', true);
+      saveSettings(s => { const t = s.tables.find(t => t.n === old); if (t) t.n = v; }); }); },
+  shapeTable:() => { const n = S.settings.tables[S.editT].n; saveSettings(s => { const t = s.tables.find(t => t.n === n); const [w,h] = t.w === t.h ? [22.2,11] : t.w > t.h ? [11,22.2] : [15.7,15.7]; t.w = w; t.h = h; t.x = Math.min(t.x,100-w); t.y = Math.min(t.y,100-h); }); },
+  delTable:() => { const n = S.settings.tables[S.editT].n; if (S.bills[tableIdOf(n)] || cartQty(tableIdOf(n))) return toast('Najpierw rozlicz ten stolik', true);
+    ask('Usunąć stolik?', 'Stolik '+n, 'Usuń', () => { S.editT = null; saveSettings(s => s.tables = s.tables.filter(t => t.n !== n)); }, true); },
+  resetDemo:() => ask('Wyczyścić demo?', 'Usunie zamówienia i zmiany w menu na tym urządzeniu.', 'Wyczyść', () => { try { localStorage.removeItem('filemon_demo_v1'); localStorage.removeItem('filemon_carts'); } catch {} location.reload(); }, true),
+  logout:() => ask('Wylogować?', 'Do ponownego logowania będzie potrzebne hasło.', 'Wyloguj', () => db.logout().then(() => location.reload())),
+  showPw:el => { const i = $('#pw'); if (!i) return; i.type = i.type === 'password' ? 'text' : 'password'; el.querySelector('.ms').textContent = i.type === 'password' ? 'visibility' : 'visibility_off'; i.focus(); },
+  login:async () => { const i = $('#pw'); if (!i || !db?.login) return; const pw = i.value; if (!pw) return i.focus();
+    try { await db.login(pw); } catch (e) { toast(e.code === 'auth/too-many-requests' ? 'Za dużo prób — poczekaj chwilę' : e.code === 'auth/network-request-failed' ? 'Brak internetu' : 'Błędne hasło', true); const j = $('#pw'); if (j) { j.value = ''; j.focus(); } } }
+};
+document.addEventListener('submit', e => { if (e.target.id === 'loginf') { e.preventDefault(); if (!busy) A.login(); } });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el || el.disabled) return;
+  if (busy) return;
+  const a = el.dataset.a;
+  if (a === 'close') { const back = modal?.back; return back ? openModal(back) : closeModal(); }
+  if (a === 'm') return modal?.on[el.dataset.m]?.(el);
+  A[a]?.(el);
+});
+document.addEventListener('input', e => { if (modal?.input && e.target.closest('#modal')) modal.input(e.target); });
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (['period','day','rmonth','dFrom','dTo'].includes(el.id) && el.value) {
+    if (el.id === 'rmonth') S.day = el.value+'-01'; else S[el.id] = el.value;
+    watchReport(); render();
+  }
+  if (el.dataset.dev || el.dataset.cfg) settingChange(el);
+  if (el.hasAttribute?.('data-redraw') && modal) { modal.input(el); drawModal(); }
+});
+
+/* ───── Start ───── */
+let subs = [], seenLines = null;
+function subscribe(){
+  subs.forEach(u => u()); seenLines = null;
+  const redraw = () => { if (!S.dragging && !(S.view === 'settings' && (isTyping(document.activeElement) || document.activeElement?.tagName === 'SELECT'))) render(); if (modal?.full) drawModal(); };
+  subs = [
+    db.watchDoc('pos_config/menu', v => { if (v) { S.menu = v; redraw(); } }),
+    db.watchDoc('pos_config/settings', v => { if (v) { S.settings = v; redraw(); } }),
+    db.watchDoc('pos_config/stock', v => { S.stock = v || {}; redraw(); }),
+    db.watchCol('pos_bills', v => {
+      const lines = v.flatMap(b => b.items);
+      if (seenLines && (DEV.notify === 'always' || (DEV.notify === 'bar' && isBar())) && lines.some(l => !seenLines.has(l.id) && l.by !== DEV.id)) { beep(); toast('Nowe zamówienie', false, 'notifications'); }
+      seenLines = new Set(lines.map(l => l.id)); S.bills = Object.fromEntries(v.map(b => [b.id,b]));
+      stationCheck(v); redraw(); })
+  ];
+  // pierwsze uruchomienie: zapisz menu i stoliki startowe
+  db.tx(async t => {
+    const m = await t.get('pos_config/menu'), s = await t.get('pos_config/settings'), st = await t.get('pos_config/stock');
+    if (!m) t.set('pos_config/menu', seedMenu());
+    if (!s) t.set('pos_config/settings', seedSettings());
+    if (!st) t.set('pos_config/stock', DEMO ? {p2:3} : {});
+  }).catch(e => console.error(e));
+}
+let screenLock;
+async function wake(){
+  const want = DEV.awake === 'always' || (DEV.awake === 'bar' && isBar());
+  try {
+    if (!want) { await screenLock?.release(); screenLock = null; }
+    else if (document.visibilityState === 'visible' && (!screenLock || screenLock.released)) screenLock = await navigator.wakeLock?.request('screen');
+  } catch {}
+}
+addEventListener('click', wake, {once:true});
+document.addEventListener('visibilitychange', wake);
+addEventListener('online', render); addEventListener('offline', render);
+let lastLayout = '';
+const layoutKey = () => isBar()+':'+colCount();
+lastLayout = layoutKey();
+addEventListener('resize', () => { if (layoutKey() !== lastLayout) { lastLayout = layoutKey(); render(); drawModal(); } });
+setInterval(() => { if (S.view === 'orders' && !busy) render(); }, 30000);
+
+(async () => {
+  render();
+  if (DEMO) { db = demoDB(); subscribe(); return; }
+  try { db = await firebaseDB(ok => { S.auth = ok; if (ok) subscribe(); else { subs.forEach(u => u()); subs = []; S.menu = null; } render(); }); }
+  catch (e) { console.error(e); $('#app').innerHTML = '<div class="empty" style="margin:auto">Nie udało się połączyć z bazą.<br>Sprawdź internet i plik config.js, a potem odśwież.</div>'; }
+})();
+</script>
+</body>
+</html>
